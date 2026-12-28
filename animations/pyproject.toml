@@ -1,0 +1,9 @@
+[project]
+name = "entropy-games-animations"
+version = "0.1.0"
+description = "Clips Manim de la soutenance sur les jeux d'entropie"
+requires-python = ">=3.13,<3.14"
+dependencies = ["manim[typst]>=0.22"]
+
+[tool.uv]
+package = false

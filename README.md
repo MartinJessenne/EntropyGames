@@ -19,51 +19,77 @@ Support de présentation (Mines Paris — PSL, cours de Systèmes à Événement
 
 ---
 
-## Stack technique
+## Démarrer
 
-| Briques | Outil | Rôle |
-| :--- | :--- | :--- |
-| **Slides** | **Slidev** (Markdown + KaTeX + Vue) | Rédaction légère en Markdown + LaTeX, fond sombre lisible, apparitions pas à pas (`v-click`), mode présentateur (notes + chrono), build statique hors ligne et export PDF de secours |
-| **Schémas dynamiques** | **Composants Vue / SVG** (`components/`) | Mini-visualisations interactives manipulables en direct pendant l'exposé et les questions (graphe du jeu, amortissement $\theta$) |
-| **Animations ponctuelles** | **Manim** (Python, `animations/`) | Uniquement pour 1–2 courts clips vidéo de morphing mathématique (ex. dérivation visuelle de Gibbs), pré-rendus dans `public/videos/` |
-| **Collaboration & aperçu** | **GitHub + GitHub Pages** | Un fichier Markdown par partie (zéro conflit Git) ; déploiement automatique de l'aperçu web à chaque push sur `main` |
+```bash
+npm install
+npm run dev        # aperçu avec rechargement à chaud
+npm test           # nombres affichés, clips présents, formules bien composées
+npm run build      # site statique dans dist/
+npm run preview    # sert dist/ en local, sans réseau
+npm run export     # PDF de secours : dist/jeux-entropie.pdf
+```
 
-> **Pourquoi pas tout en Manim ?** Manim est idéal pour 1–2 clips de morphing d'équations, mais lourd pour le texte, les tableaux et le travail à trois. Les clips rendus sont déposés dans `public/videos/` pour que personne n'ait besoin d'installer Manim pour éditer ou compiler les slides.
+Pendant l'exposé : `espace` ou `→` pour avancer, `o` pour la vue d'ensemble, `g` pour aller à un numéro. Le mode présentateur (icône dans la barre du bas, ou `/#/presenter/1`) montre les notes, avec le texte à dire et la durée de chaque slide, et le chronomètre.
+
+**Le jour J** : `npm run build && npm run preview`, sans Wi-Fi. Ouvrir `dist/index.html` par un double-clic ne marche pas : le navigateur refuse de charger les modules hors d'un serveur. Garder aussi le PDF sur une clé.
 
 ---
 
-## Structure prévue du dépôt
+## Stack technique
+
+| Brique | Outil | Rôle |
+| :--- | :--- | :--- |
+| **Slides** | **Slidev** (Markdown + KaTeX + Vue) | Texte, formules, apparitions pas à pas, mode présentateur |
+| **Animations** | **Manim** (`animations/`) | Six clips courts, avancés clic par clic |
+| **Schémas** | **Composants Vue / SVG** (`components/`) | Figures, et deux démonstrations à manipuler : fermer une porte à Despote, régler θ |
+| **Aperçu** | **GitHub Pages** | Publication à chaque push sur `main` |
+
+### Les six clips
+
+| Clip | Ce qu'il fait voir |
+| :--- | :--- |
+| `mots` | Une règle coupe des branches, le facteur par lettre tombe de 2 à φ |
+| `jetons` | Le jeton se dédouble quand Peuple a le choix : compter les jetons, c'est compter les trajets |
+| `marcheur` | La bonne loi donne à chaque lettre sa part des mots qui restent |
+| `oscillation` | sin(ln λ) se reproduit à chaque zoom ; une courbe sage finit par se poser |
+| `amortissement` | Sauter par-dessus la solution, ou s'arrêter en chemin |
+| `promeneurs` | Deux promeneurs se croisent sans fin, sauf si l'un peut attendre |
+
+Les vidéos rendues sont dans Git : personne n'a besoin de Manim pour éditer les slides. Pour en modifier une (il faut [uv](https://docs.astral.sh/uv/) et ffmpeg) :
+
+```bash
+cd animations
+uv run python render.py Mots --quick   # brouillon
+uv run python render.py Mots           # rendu final
+```
+
+Dans une scène, `self.step()` marque un arrêt. Le script écrit la vidéo, une image fixe par arrêt (pour le PDF) et les instants des arrêts dans `data/clips.json`, que `<ManimClip name="mots" />` lit pour avancer d'une étape par clic.
+
+---
+
+## Structure du dépôt
 
 ```text
-EntropyGames/
-├── slides.md                    # Point d'entrée Slidev (thème, titre, imports des 3 parties)
-├── pages/
-│   ├── part1-game.md            # Partie 1 : Le jeu
-│   ├── part2-log-existence.md   # Partie 2 : Logarithme & existence
-│   └── part3-compute.md         # Partie 3 : Calcul & complexité
-├── components/                  # Composants SVG/JS interactifs (Slidev)
-├── animations/                  # Scripts Python Manim (optionnels, hors build Slidev)
-├── public/
-│   ├── images/                  # Figures statiques (SVG/PNG)
-│   └── videos/                  # Clips MP4 exportés depuis Manim
-├── .github/workflows/deploy.yml # Build et publication automatique sur GitHub Pages
-└── README.md
+slides.md                    # page de titre et réglages, importe les parties
+pages/part1-game.md          # partie 1 : le jeu
+pages/part2-log-existence.md # partie 2 : logarithme et existence
+pages/part3-compute.md       # partie 3 : calcul et complexité
+pages/annexes.md             # pour les questions
+components/  layouts/  styles/  slide-top.vue
+lib/game.js                  # le jeu résolu en JavaScript, utilisé par les composants
+data/graph.json              # le graphe de l'exemple, commun à Manim et aux composants
+animations/                  # scènes Manim
+public/videos/               # clips rendus et images fixes
 ```
 
 ---
 
-## Travailler à trois (asynchrone)
+## Travailler à trois
 
-1. **Chacun édite son fichier** dans `pages/` (`part1-*.md`, `part2-*.md`, `part3-*.md`). Ne pas modifier les fichiers des autres parties sans prévenir.
-2. **Sans installer Node** : pousser sur `main` (ou éditer directement sur GitHub) et vérifier le rendu sur l'URL GitHub Pages après ~30 s.
-3. **En local** (aperçu instantané avec rechargement à chaud) :
-   ```bash
-   npm install
-   npm run dev
-   ```
-4. **Pour la projection le jour J** (zéro dépendance Wi-Fi) :
-   - Build statique local (`npm run build`) ouvert en plein écran dans un navigateur + mode présentateur (`p`).
-   - Export PDF de secours (`npm run export`) conservé sur clé USB / bureau.
+1. **Chacun édite son fichier** dans `pages/`. Prévenir avant de toucher à celui d'un autre.
+2. **Sans installer Node** : éditer sur GitHub et regarder l'aperçu publié.
+3. **Une formule dans un bloc HTML** (`<div>`, `<p>`) doit être séparée des balises par une ligne vide, sinon elle s'affiche en texte brut. `npm test` le signale.
 
 ---
 
@@ -75,11 +101,8 @@ EntropyGames/
 - **Écran vs. tableau.** Mettre à l'écran ce que le tableau fait mal (arbres, graphes, trajectoires, courbes de convergence, énoncés épurés) et **garder une preuve courte au tableau** (ex. preuve de la formule de Gibbs par Jensen en 3 lignes, ou encadrement multiplicatif) pour imposer un rythme humain et montrer la rigueur mathématique.
 - **Dire clairement ce qui est admis.** Les théorèmes techniques lourds (Wilkie, monotonie des fonctions définissables, Ishikawa, preuve détaillée de la vitesse géométrique) peuvent être admis à l'oral à condition de l'annoncer explicitement.
 
-### 2. Scènes visuelles prioritaires (esprit 3B1B)
-Concentrer l'effort d'animation sur trois moments clés plutôt que de surcharger chaque slide :
-1. **Partie 1** : arbre binaire des mots sans « BB » qui s'élague ($\to \varphi$), puis jeton sur le graphe Despote/Tribun/Peuple (et effet de couper la flèche $d_3 \to t_4$).
-2. **Partie 2** : marcheur softmax sur $(d_2, d_3)$ ($1/\varphi$ vs $1/\varphi^2$) + contraste entre $\sin(\ln \lambda)$ qui oscille infiniment près de $0$ et une fonction o-minimale.
-3. **Partie 3** : échange $(x_2, x_1)$ qui cycle sans fin, puis activation de l'amortissement $\theta > 0$ qui fait converger les deux promeneurs et referme l'encadrement.
+### 2. Couleurs
+Orange pour **Despote**, bleu pour **Tribun**, vert pour **Peuple**, y compris dans les formules (`\despote{…}`, `\tribun{…}`, `\peuple{…}`). Ces couleurs ne servent à rien d'autre. Le jaune signale ce qui coince : oscillation, cycle.
 
 ### 3. Conventions de notation communes (obligatoires dans les 3 parties)
 

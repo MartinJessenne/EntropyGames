@@ -1,0 +1,9 @@
+{
+  "source": "arXiv 1904.05151, exemple 1, p. 5",
+  "arcs": [
+    "d1t1", "d1t2", "d2t2", "d3t3", "d3t4",
+    "t1p1", "t2p1", "t2p2", "t3p3", "t3p4", "t4p3",
+    "p1d1", "p2d2", "p2d3", "p3d2", "p4d2", "p4d3"
+  ],
+  "best": ["d1t1", "d2t2", "d3t4", "t1p1", "t2p2", "t4p3"]
+}
