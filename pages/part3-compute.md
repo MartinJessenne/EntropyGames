@@ -7,11 +7,11 @@ partie: 3. Calcul et complexité
 <p>Quand la partie peut s’arrêter à tout moment avec la même probabilité, avoir déjà joué longtemps ne change rien. <strong>Un choix fixe par état suffit.</strong></p>
 
 <div v-click="1" style="margin-top: 26px">
-<p>Quelle paire de choix est la meilleure, selon le taux d’arrêt λ&nbsp;?</p>
+<p>Quelle paire de flèches, une par joueur et par état, est la meilleure, selon le taux d’arrêt λ&nbsp;?</p>
 <PolicyStrip />
 </div>
 
-<p v-click="2" style="margin-top: 14px">Un nombre fini de paires, un nombre fini d’intervalles : près de 0, <strong>une même paire gagne toujours</strong>. Elle reste optimale dans la partie sans fin.</p>
+<p v-click="2" style="margin-top: 14px">Un nombre fini de flèches, donc de paires, et un nombre fini d’intervalles : près de 0, <strong>une même paire gagne toujours</strong>. Elle reste optimale dans la partie sans fin.</p>
 
 <!--
 [1 min] On sait que la croissance existe ; comment jouer pour l'obtenir ?
@@ -20,6 +20,7 @@ Intuition : pas de mémoire utile. C'est la politique stationnaire de l'apprenti
 
 [clic] Danger : la meilleure paire dépend de λ, elle pourrait changer sans fin quand λ tend vers 0. (Le découpage dessiné est un exemple.)
 [clic] L'o-minimalité ressert : chaque paire est optimale sur une union FINIE d'intervalles, et il y a un nombre fini de paires. Donc un premier intervalle touche 0. On dit « optimale au sens de Blackwell ».
+Piège : on compte les FLÈCHES du jeu de départ, pas les lois q, qui sont une infinité. Une fois les flèches fixées, Gibbs donne la meilleure loi : il n'y a plus rien à choisir.
 -->
 
 ---
@@ -160,9 +161,9 @@ de l’ordre de $|\log\varepsilon|$
 </div>
 </div>
 
-<div v-click="2" class="formal" style="margin-top: 28px">
+<div v-click="2" class="formal" style="margin-top: 20px">
 
-Si les promeneurs finissent toujours par pouvoir se rencontrer, en $\ell$ tours au plus :
+Nombre fini de choix, et rencontre toujours possible en $\ell$ tours au plus :
 
 $$\operatorname{sp}\big(f_\theta^\ell(x) - f_\theta^\ell(y)\big)\ \le\ (1-\theta^\ell)\,\operatorname{sp}(x-y), \qquad \operatorname{sp}(x) = \max_i x_i - \min_i x_i$$
 
@@ -172,6 +173,8 @@ $$\operatorname{sp}\big(f_\theta^\ell(x) - f_\theta^\ell(y)\big)\ \le\ (1-\theta
 
 <span class="trouble">Attention :</span> avec beaucoup d’états, $1-\theta^\ell$ peut être très proche de 1.
 
+Dans un jeu d’entropie, les lois $q$ sont une infinité : on amortit $F$ au lieu de $f$ <span class="muted">(annexe)</span>.
+
 </div>
 
 <!--
@@ -179,7 +182,7 @@ $$\operatorname{sp}\big(f_\theta^\ell(x) - f_\theta^\ell(y)\big)\ \le\ (1-\theta
 
 [clic] D'où vient le facteur : après ℓ tours, il existe un état où CHACUN des deux promeneurs se trouve avec probabilité au moins θ^ℓ. Cette part commune s'annule, il reste au plus 1 - θ^ℓ de l'écart.
 Hypothèse exacte : quels que soient les choix fixes, une seule classe finale (« unichain »), un nombre fini de choix, θ = p_min/(1+p_min).
-Pour les jeux d'entropie, l'article adapte l'amortissement (annexe).
+Pour les jeux d'entropie, Tribun peut rendre une transition aussi improbable qu'il veut : pas de p_min > 0. L'article amortit alors F (slide 32).
 
 [clic] Être honnête sur la limite.
 -->
@@ -233,5 +236,13 @@ partie: 3. Calcul et complexité
 <!--
 [40 s] Trois réponses, une phrase chacune. Finir sur la question ouverte, remercier, et rester sur cette slide pendant les questions.
 
-Annexes disponibles : preuve de Gibbs, φ payé en entropie, preuve d'existence, réglage de θ, facteur 1-θ^ℓ, cas des jeux d'entropie, lexique, applications. Touche « o » pour la vue d'ensemble, « g » pour aller à un numéro.
+Annexes : touche « g », puis le numéro (« o » pour la vue d'ensemble).
+27 preuve de Gibbs
+28 φ payé en entropie
+29 preuve d'existence
+30 curseur θ : « l'amortissement accélère-t-il ? »
+31 facteur 1-θ^ℓ
+32 amortir un jeu d'entropie
+33 lexique
+34 applications et sources
 -->

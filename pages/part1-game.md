@@ -118,7 +118,7 @@ partie: 1. Le jeu
 <ManimClip name="jetons" alt="Un jeton part de d2 ; après 1, 2 et 4 tours, on compte 2, 3 et 8 trajets. Depuis d1, il n'y en a toujours qu'un" />
 
 <!--
-[1 min 30] Lire le graphe de gauche à droite : un tour, trois coups, puis on recommence à gauche. Le nombre sur le jeton = trajets qui arrivent là.
+[1 min 15] Lire le graphe de gauche à droite : un tour, trois coups, puis on recommence à gauche. Le nombre sur le jeton = trajets qui arrivent là.
 
 [clic] Depuis d2 : Despote n'a qu'une flèche. Tribun évite p1, qui mène à la prison d1, et prend p2. Peuple a deux issues : le jeton se dédouble.
 
@@ -137,13 +137,13 @@ partie: 1. Le jeu
 
 <GameGraph />
 
-<p style="margin-top: 20px">Porte ouverte, d₂ se joue comme après un A : deux suites. Et d₃ comme après un B : une seule.</p>
+<p style="margin-top: 20px">Avec cette flèche, d₂ se joue comme après un A (deux suites) et d₃ comme après un B (une seule).</p>
 
 <!--
 [45 s] C'est le jeu des mots, mais la règle « jamais deux B » est devenue le meilleur coup de Despote.
 
-DÉMO : cliquer sur « Fermer la porte ». Despote perd la flèche vers t4, il doit passer par t3, et Tribun ouvre p4. Tout double à chaque tour.
-Cette seule flèche valait 0,31 bit par tour. Rouvrir avant de passer à la suite.
+DÉMO : cliquer sur « Retirer la flèche ». Despote n'a plus son meilleur coup, il doit passer par t3, et Tribun prend p4. Tout double à chaque tour.
+Cette seule flèche valait 0,31 bit par tour. La remettre avant de passer à la suite.
 -->
 
 ---
@@ -220,7 +220,9 @@ partie: 1. Le jeu
 </div>
 
 <!--
-[30 s] Transition vers le deuxième orateur.
+[45 s] Transition vers le deuxième orateur.
+
+Pourquoi trois articles sur ce jeu ? « La fable aide à retenir, mais le même opérateur sort du contrôle prudent, où l'on minimise log E[exp(coût)], et du contrôle de populations. » (Détails slide 34.)
 
 « Dans l'exemple on a reconnu Fibonacci. Pour un jeu quelconque, il faut répondre à trois questions. »
 L'ordre de l'exposé n'est pas l'ordre des dates : la réponse de 2019 donne le langage des deux autres.

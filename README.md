@@ -42,7 +42,7 @@ Pendant l'exposé : `espace` ou `→` pour avancer, `o` pour la vue d'ensemble, 
 | :--- | :--- | :--- |
 | **Slides** | **Slidev** (Markdown + KaTeX + Vue) | Texte, formules, apparitions pas à pas, mode présentateur |
 | **Animations** | **Manim** (`animations/`) | Six clips courts, avancés clic par clic |
-| **Schémas** | **Composants Vue / SVG** (`components/`) | Figures, et deux démonstrations à manipuler : fermer une porte à Despote, régler θ |
+| **Schémas** | **Composants Vue / SVG** (`components/`) | Figures, et deux démonstrations à manipuler : retirer une flèche à Despote, régler θ |
 | **Aperçu** | **GitHub Pages** | Publication à chaque push sur `main` |
 
 ### Les six clips

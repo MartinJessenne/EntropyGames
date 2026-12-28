@@ -78,10 +78,17 @@ $$-S_p(q) = -\sum_{d'} q_{d'}\log\frac{q_{d'}}{m_{pd'}}$$
 </div>
 </div>
 
+<div class="muted">
+
+Ici $\log$ est le logarithme népérien, l’inverse de $e^x$. Diviser par $\ln 2$ pour lire des bits.
+
+</div>
+
 <p v-click="2" class="muted">Preuve au tableau, en trois lignes.</p>
 
 <!--
 [2 min avec le tableau] x_d' = log du nombre de trajets qui restent depuis d'. Lire les deux accolades avec les mots de la slide précédente AVANT de lire les symboles.
+Dire le changement d'unité : la première partie comptait en bits (0,69 par lettre), ici log phi vaut 0,48.
 
 [clic] La loi optimale : m·e^x compte les trajets qui passent par d'. C'est le 8/13 de tout à l'heure, et c'est un softmax.
 
@@ -184,6 +191,8 @@ Notre $f$ n’emploie que $\min$, $\max$, sommes, $\exp$ et $\log$ : une telle s
 [clic] Riche : le gain par tour n'a pas de formule, on ne le connaît que par une équation. Il faut une famille stable par « il existe ».
 [clic] Sage : l'ensemble des zéros de sin(ln λ) est une infinité de points isolés, donc exclu.
 [clic] ADMIS, le dire : le théorème de Wilkie (l'exponentielle est permise), et le fait qu'une fonction d'une variable y est monotone près de 0.
+
+Si on demande qui a fait quoi : avec les polynômes seuls, c'est Bewley et Kohlberg, 1976, pour les jeux finis. Wilkie ajoute l'exponentielle en 1996, et le logarithme suit, car c'est son inverse. L'article de 2013 applique cela aux jeux.
 -->
 
 ---
@@ -221,6 +230,7 @@ avec $\lambda = 1/k$.
 Haut : k tours pleins. Bas : chaque tour a une chance de plus en plus faible d'être joué ; la durée moyenne est k.
 
 [clic] L'escompte donne un facteur 1-λ < 1, donc une contraction, donc un point fixe unique.
+Pourquoi 1-λ est DANS f : f contient déjà le gain du tour, qui est encaissé à coup sûr. Seule la suite risque de ne pas avoir lieu.
 [clic] w est un gain total sur environ 1/λ tours, donc le gain PAR tour est λw. C'est la courbe v_λ dont on vient de parler.
 -->
 

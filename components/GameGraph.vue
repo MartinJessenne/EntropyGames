@@ -1,15 +1,15 @@
 <script setup>
-/** Le graphe du jeu, résolu en direct. Couper la flèche d3 → t4 retire à Despote son meilleur coup. */
+/** Le graphe du jeu, résolu en direct. Retirer la flèche d3 → t4 prive Despote de son meilleur coup. */
 import { computed, ref } from 'vue'
 import graph from '../data/graph.json'
 import { longRunArcs, valuesUpTo } from '../lib/game.js'
 
-const DOOR = 'd3t4'
-const closed = ref(false)
-const arcs = computed(() => closed.value ? graph.arcs.filter(arc => arc !== DOOR) : graph.arcs)
+const ARROW = 'd3t4'
+const removed = ref(false)
+const arcs = computed(() => removed.value ? graph.arcs.filter(arc => arc !== ARROW) : graph.arcs)
 const used = computed(() => longRunArcs(arcs.value, 'd2'))
 const counts = computed(() => valuesUpTo(arcs.value, 6).map(v => v.d2))
-const factor = computed(() => closed.value ? '2' : '1,618…')
+const factor = computed(() => removed.value ? '2' : '1,618…')
 
 const x = { d: 40, t: 200, p: 360, e: 520 }
 const y = {
@@ -24,7 +24,7 @@ const lines = computed(() => graph.arcs.map((arc) => {
   const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length]
   return {
     arc, from, x1: x1 + 19 * ux, y1: y1 + 19 * uy, x2: x2 - 25 * ux, y2: y2 - 25 * uy,
-    on: used.value.has(arc), cut: closed.value && arc === DOOR,
+    on: used.value.has(arc), cut: removed.value && arc === ARROW,
   }
 }))
 </script>
@@ -49,12 +49,12 @@ const lines = computed(() => graph.arcs.map((arc) => {
       </g>
     </svg>
     <div class="side">
-      <button type="button" @click.stop="closed = !closed">
-        {{ closed ? 'Rouvrir' : 'Fermer' }} la porte d₃ → t₄
+      <button type="button" @click.stop="removed = !removed">
+        {{ removed ? 'Remettre' : 'Retirer' }} la flèche d₃ → t₄
       </button>
       <p class="tag">Trajets depuis d₂</p>
       <p class="counts">{{ counts.slice(1).join('  ') }}</p>
-      <p class="factor" :class="{ hot: closed }">×&#8239;{{ factor }}</p>
+      <p class="factor" :class="{ hot: removed }">×&#8239;{{ factor }}</p>
       <p class="tag">par tour</p>
     </div>
   </div>
