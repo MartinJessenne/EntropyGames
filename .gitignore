@@ -1,0 +1,15 @@
+# Node / Slidev
+node_modules/
+dist/
+.slidev/
+*.local
+
+# Manim / Python
+__pycache__/
+*.pyc
+.venv/
+animations/media/
+
+# OS / Editors
+.DS_Store
+*.swp
