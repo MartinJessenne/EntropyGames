@@ -10,12 +10,18 @@ Support de présentation (Mines Paris — PSL, cours de Systèmes à Événement
 
 ## Format de la soutenance
 
-- **Durée** : **25 minutes** en trinôme (~8–9 min par personne), suivies de **5 minutes de questions**.
+- **Durée** : **25 minutes** en trinôme (7 à 9 min 30 par personne), suivies de **5 minutes de questions**.
 - **Public visé** : étudiants ingénieurs non spécialistes du sujet + enseignant du cours.
 - **Découpage proposé** :
-  1. **Partie 1 (~8 min) — Le jeu** (`pages/part1-game.md`) : croissance par étape, mots sans deux `B` ($\varphi$), fable Despote / Tribun / Peuple, graphe exemple, opérateur $F$ et tableau des $V^k$.
-  2. **Partie 2 (~9 min) — Logarithme & existence** (`pages/part2-log-existence.md`) : marcheur imprévisible, formule de Gibbs, équivalence jeu à paiement moyen, danger des oscillations ($\sin(\ln \lambda)$), idée d'o-minimalité et grandes étapes de la preuve d'existence.
-  3. **Partie 3 (~8 min) — Calcul & complexité** (`pages/part3-compute.md`) : stratégies fixes optimales, encadrement de Collatz–Wielandt, itération recentrée et amortie (Krasnoselskii–Mann), vitesse géométrique, résultat de temps polynomial (2019) et questions ouvertes.
+  1. **Partie 1 (8 min 15) — Le jeu** (`pages/part1-game.md`) : croissance par étape, mots sans deux `B` ($\varphi$), fable Despote / Tribun / Peuple, graphe exemple, opérateur $F$ et tableau des $V^k$.
+  2. **Partie 2 (9 min 25) — Logarithme & existence** (`pages/part2-log-existence.md`) : marcheur imprévisible, formule de Gibbs, équivalence jeu à paiement moyen, danger des oscillations ($\sin(\ln \lambda)$), idée d'o-minimalité et grandes étapes de la preuve d'existence.
+  3. **Partie 3 (7 min) — Calcul & complexité** (`pages/part3-compute.md`) : stratégies fixes optimales, encadrement de Collatz–Wielandt, itération recentrée et amortie (Krasnoselskii–Mann), vitesse géométrique, résultat de temps polynomial (2019) et questions ouvertes.
+
+Avec les 20 secondes de la page de titre, les durées écrites dans les notes font exactement 25 minutes. `npm test` le vérifie : allonger une slide oblige à en raccourcir une autre.
+
+### Le fil
+
+Une phrase revient mot pour mot à la fin de chaque étape, avec un cran de plus (`<Fil :step="n" />`) : « On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Ce gain moyen existe. Et on sait le calculer. » Le pied de page rappelle l'article dont on parle (`article:` en tête de slide).
 
 ---
 
@@ -24,7 +30,7 @@ Support de présentation (Mines Paris — PSL, cours de Systèmes à Événement
 ```bash
 npm install
 npm run dev        # aperçu avec rechargement à chaud
-npm test           # nombres affichés, clips présents, formules bien composées
+npm test           # nombres affichés, durée totale, clips présents, formules bien composées
 npm run build      # site statique dans dist/
 npm run preview    # sert dist/ en local, sans réseau
 npm run export     # PDF de secours : dist/jeux-entropie.pdf
@@ -111,12 +117,13 @@ Pour éviter toute rupture entre les trois orateurs, tout le monde utilise exact
 | Symbole | Sens |
 | :--- | :--- |
 | $d, t, p$ | États de **Despote** (min), **Tribun** (max) et **Peuple** (somme) |
-| $m_{pd'} > 0$ | Poids (ou nombre de flèches) de $p$ vers $d'$ |
-| $F(X)$ | Opérateur multiplicatif (nombre de trajets) : $F_d(X) = \min_t \max_p \sum_{d'} m_{pd'} X_{d'}$ |
-| $f(x)$ | Opérateur en logarithme ($x = \log X$) : $f_d(x) = \min_t \max_p \log \sum_{d'} m_{pd'} e^{x_{d'}}$ |
+| $F(X)$ | Opérateur multiplicatif (nombre de trajets) : $F_d(X) = \min_t \max_p \sum_{p \to d'} X_{d'}$ |
+| $f(x)$ | Opérateur en logarithme ($x = \log X$) : $f_d(x) = \min_t \max_p \log \sum_{p \to d'} e^{x_{d'}}$ |
 | $V^k, V^\infty$ | Valeur à $k$ tours ($V^0 = \mathbf{1}, V^k = F(V^{k-1})$) et croissance par tour $\lim (V^k)^{1/k}$ |
 | $\varphi$ | Nombre d'or $\frac{1+\sqrt{5}}{2}$ (croissance de l'exemple depuis $d_2, d_3$) |
-| $S_p(q)$ | Entropie relative $\sum_{d'} q_{d'} \log(q_{d'} / m_{pd'})$ ; paiement de Tribun $= -S_p(q)$ |
+| $H(q)$ | Entropie $-\sum_{d'} q_{d'} \log q_{d'}$ ; c'est le paiement de Tribun |
+| $m_{pd'} > 0$ | **Annexes seulement.** Poids (ou nombre de flèches) de $p$ vers $d'$ ; tous égaux à 1 dans l'exposé |
+| $S_p(q)$ | **Annexes seulement.** Entropie relative $\sum_{d'} q_{d'} \log(q_{d'} / m_{pd'})$ ; avec des poids, le paiement devient $-S_p(q)$ |
 | $\lambda \in ]0, 1[$ | Taux d'arrêt / escompte du jeu auxiliaire ($w_\lambda = f((1-\lambda)w_\lambda)$) |
 | $f_\theta$ | Opérateur amorti : $f_\theta = \theta\,\mathrm{Id} + (1 - \theta) f$, avec $\theta \in ]0, 1[$ |
 | $\operatorname{sp}(x)$ | Semi-norme de Hilbert (écart) : $\max_i x_i - \min_i x_i$ |

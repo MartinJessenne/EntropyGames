@@ -49,3 +49,12 @@ test('chaque clip cité existe, avec une image fixe par arrêt', () => {
     clips[name].forEach((_, i) => assert.ok(existsSync(new URL(`../public/videos/${name}-${i}.png`, import.meta.url))))
   }
 })
+
+test('les durées écrites dans les notes font 25 minutes', () => {
+  const talk = ['../slides.md', '../pages/part1-game.md', '../pages/part2-log-existence.md', '../pages/part3-compute.md']
+    .map(path => readFileSync(new URL(path, import.meta.url), 'utf8')).join('\n')
+  const spoken = [...talk.matchAll(/^\[(?:(\d+) min)?(?: ?(\d+))?(?: s)?(?: avec le tableau)?\]/gm)]
+  const seconds = spoken.reduce((sum, [, min = 0, s = 0]) => sum + 60 * min + Number(s), 0)
+  assert.equal(spoken.length, 25)
+  assert.equal(seconds, 25 * 60)
+})

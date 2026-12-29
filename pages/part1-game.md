@@ -92,7 +92,9 @@ partie: 1. Le jeu
 <div v-click="3"><h2 class="p">Peuple</h2><p>se déplace où il veut parmi ce qui reste.</p><p class="muted">Il ne veut rien : on <strong>compte</strong> ce qu’il pourrait faire.</p></div>
 </div>
 
-<p v-click="4" class="big" style="margin-top: 44px">Score d’une partie de k tours : le nombre de trajets possibles.</p>
+<p v-click="4" class="big" style="margin-top: 36px">Score d’une partie de k tours : le nombre de trajets complets, du premier au dernier tour.</p>
+
+<p class="muted small">Jeu inventé par Asarin et ses coauteurs, 2016</p>
 
 <style>
 .cast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 36px; }
@@ -105,7 +107,7 @@ partie: 1. Le jeu
 
 [clics] Présenter les trois personnages dans l'ordre où ils jouent. Insister sur Peuple : ce n'est PAS un troisième joueur, il n'a pas de but. On ne se demande pas ce qu'il va faire, on compte tout ce qu'il pourrait faire.
 
-[clic] D'où le score.
+[clic] D'où le score. Le dire lentement : on compte des trajets ENTIERS de k tours, pas les choix ouverts au dernier tour. La croissance par tour est le facteur moyen d'un tour à l'autre.
 -->
 
 ---
@@ -189,7 +191,7 @@ partie: 1. Le jeu
 
 <div v-click="3" class="formal" style="margin-top: 34px">
 
-$$F_d(X) \;=\; \despote{\min_{t}}\ \tribun{\max_{p}}\ \peuple{\sum_{d'} m_{pd'}\,X_{d'}}$$
+$$F_d(X) \;=\; \despote{\min_{t}}\ \tribun{\max_{p}}\ \peuple{\sum_{p \to d'} X_{d'}}$$
 
 </div>
 
@@ -202,7 +204,8 @@ Nombre de trajets : $V^k = F(V^{k-1})$, avec $V^0 = (1,\dots,1)$.<br>Croissance 
 <!--
 [1 min] La formule se lit de droite à gauche, dans l'ordre inverse du jeu : c'est ce qu'on vient de faire dans le tableau.
 
-[clics] Les trois gestes en mots, puis [clic] la formule. X_d' = nombre de trajets disponibles depuis d'. m = nombre de flèches parallèles (ici 1 partout).
+[clics] Les trois gestes en mots, puis [clic] la formule. X_d' = nombre de trajets disponibles depuis d'. La somme porte sur les flèches qui sortent de p.
+Si on demande : les articles donnent aussi un poids à chaque flèche (slide 26).
 
 [clic] On itère F. Pointer le « lim » : rien ne dit encore qu'elle existe.
 -->
@@ -213,17 +216,27 @@ partie: 1. Le jeu
 
 # Trois questions, trois articles
 
-<div class="rows" style="margin-top: 40px; row-gap: 34px">
-<div class="big">Est-ce un jeu nouveau&nbsp;?</div><div class="muted">2019 : Akian, Gaubert, Grand-Clément, Guillaud</div>
-<div v-click="1" class="big">La croissance existe-t-elle&nbsp;?</div><div v-click="1" class="muted">2013 : Bolte, Gaubert, Vigeral</div>
-<div v-click="2" class="big">Comment la calculer&nbsp;?</div><div v-click="2" class="muted">2023 : Akian, Gaubert, Naepels, Terver</div>
+<div class="rows questions">
+<div class="muted">2019</div><div class="big">Est-ce un jeu nouveau&nbsp;?</div><div>Lire le comptage en logarithme</div>
+<div v-click="1" class="muted">2013</div><div v-click="1" class="big">La croissance existe-t-elle&nbsp;?</div><div v-click="1">Interdire les oscillations sans fin</div>
+<div v-click="2" class="muted">2023</div><div v-click="2" class="big">Comment la calculer&nbsp;?</div><div v-click="2">Répéter un tour, sans aller trop loin</div>
 </div>
 
-<!--
-[45 s] Transition vers le deuxième orateur.
+<Fil v-click="3" :step="1" />
 
-Pourquoi trois articles sur ce jeu ? « La fable aide à retenir, mais le même opérateur sort du contrôle prudent, où l'on minimise log E[exp(coût)], et du contrôle de populations. » (Détails slide 34.)
+<style>
+.rows.questions { grid-template-columns: max-content max-content 1fr; margin-top: 30px; row-gap: 30px; }
+</style>
+
+<!--
+[1 min] Transition vers le deuxième orateur. Pour chaque article : la question, puis son idée, en une phrase.
+
+Pourquoi trois articles sur ce jeu ? « La fable aide à retenir, mais le même opérateur sort du contrôle prudent, où l'on minimise log E[exp(coût)], et du contrôle de populations. » (Détails slide 35.)
 
 « Dans l'exemple on a reconnu Fibonacci. Pour un jeu quelconque, il faut répondre à trois questions. »
 L'ordre de l'exposé n'est pas l'ordre des dates : la réponse de 2019 donne le langage des deux autres.
+
+[clic] LE FIL, à dire mot pour mot. Il revient à la fin de chaque étape, avec un cran de plus :
+« On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Ce gain moyen existe. Et on sait le calculer. »
+Si vous ne retenez qu'une chose, c'est cette phrase.
 -->
