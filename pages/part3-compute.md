@@ -5,23 +5,34 @@ article: 2019 · Comment jouer ?
 
 # Même endroit, même problème, même coup
 
-<p>Quand la partie peut s’arrêter à tout moment avec la même probabilité, avoir déjà joué longtemps ne change rien. <strong>Un choix fixe par état suffit.</strong></p>
+<p>Quand la partie peut s’arrêter à tout moment avec la même probabilité λ, avoir déjà joué longtemps ne change rien. <strong>Un choix fixe par état suffit.</strong></p>
 
-<div v-click="1" style="margin-top: 26px">
-<p>Quelle paire de flèches, une par joueur et par état, est la meilleure, selon le taux d’arrêt λ&nbsp;?</p>
-<PolicyStrip />
+<div v-click="1">
+<p style="margin: 6px 0 10px">Mais lequel&nbsp;? Ajoutons au jeu un état où <span class="d">Despote</span> hésite entre deux flèches :</p>
+<div class="rows" style="row-gap: 6px; margin-bottom: 18px">
+<div class="d">Enfermer Peuple</div><div>2 trajets tout de suite, puis la prison : jamais plus de 2</div>
+<div class="d">Le laisser jouer</div><div>1 seul trajet tout de suite, puis le jeu des mots : × φ à chaque tour</div>
+</div>
 </div>
 
-<p v-click="2" style="margin-top: 14px">Un nombre fini de flèches, donc de paires, et un nombre fini d’intervalles : près de 0, <strong>une même paire gagne toujours</strong>. Elle reste optimale dans la partie sans fin.</p>
+<PolicyStrip v-click="2" />
+
+<p v-click="3" style="margin-top: 14px">Un nombre fini de choix et d’intervalles : près de 0, <strong>le meilleur choix ne change plus</strong>. Il reste optimal dans la partie sans fin.</p>
 
 <!--
-[1 min] On sait que la croissance existe ; comment jouer pour l'obtenir ?
+[1 min] *(Orateur 3)*
 
-Intuition : pas de mémoire utile. C'est la politique stationnaire de l'apprentissage par renforcement.
+Merci. On sait que la réponse existe. Mais comment joue-t-on pour l'obtenir ? Rappelez-vous le dé : tant que la partie continue, on est toujours devant le même problème. Même endroit, donc même coup. Chacun peut se contenter d'un choix fixe par état, sans mémoire.
 
-[clic] Danger : la meilleure paire dépend de λ, elle pourrait changer sans fin quand λ tend vers 0. (Le découpage dessiné est un exemple.)
-[clic] L'o-minimalité ressert : chaque paire est optimale sur une union FINIE d'intervalles, et il y a un nombre fini de paires. Donc un premier intervalle touche 0. On dit « optimale au sens de Blackwell ».
-Piège : on compte les FLÈCHES du jeu de départ, pas les lois q, qui sont une infinité. Une fois les flèches fixées, Gibbs donne la meilleure loi : il n'y a plus rien à choisir.
+[click] Mais lequel ? Ajoutons un état où Despote hésite. Soit il enferme Peuple : deux trajets tout de suite, puis plus rien ne bouge. Soit il le laisse jouer : un seul trajet tout de suite, mais ensuite, fois phi à chaque tour.
+
+[click] Si la partie est courte, il laisse jouer. Si elle est longue, il enferme. Et il ne change d'avis qu'une seule fois, à lambda égale zéro virgule quarante-quatre.
+
+[click] En général, c'est pareil : un nombre fini de choix, un nombre fini d'intervalles. Près de zéro, le meilleur choix ne bouge plus, et il reste optimal dans la partie sans fin.
+
+> Si on demande : c'est l'o-minimalité qui donne le nombre fini d'intervalles. On dit « optimale au sens de Blackwell ».
+>
+> Piège : on compte les flèches du jeu de départ, pas les lois q, qui sont une infinité. Une fois les flèches fixées, Gibbs donne la meilleure loi.
 -->
 
 ---
@@ -40,15 +51,17 @@ $$\min_d \frac{F_d(X)}{X_d}\ \le\ \text{croissance par tour}\ \le\ \max_d \frac{
 </div>
 
 <!--
-[1 min] La croissance existe, c'est acquis depuis 2013. L'encadrement sert à la TROUVER, pas à montrer qu'elle existe.
+[1 min]
 
-Dans le jeu des mots, F(a, b) = (a+b, a).
+Passons au calcul. Dans le jeu des mots, un tour transforme le couple a, b en a plus b, a. J'essaie au hasard : un, un. Un tour donne deux, un. La première coordonnée a doublé, la deuxième n'a pas bougé. La croissance est donc entre un et deux. On n'a presque rien calculé, et on a déjà une garantie.
 
-Essai (1,1) : un tour donne (2,1). Une coordonnée est multipliée par 2, l'autre par 1. La croissance est donc entre 1 et 2. On n'a presque rien fait et on a déjà une garantie.
-[clic] On réinjecte le résultat : (2,1) donne (3,2), entre 1,5 et 2.
-[clic] On continue : la réponse est prise en étau.
+[click] Je réinjecte le résultat. Deux, un donne trois, deux : la réponse est entre un et demi et deux.
 
-[clic] La formule (Collatz–Wielandt). Pourquoi : si chaque tour multiplie tout par au plus β, k tours multiplient par au plus β^k. L'algorithme sait donc à tout moment quelle erreur il commet.
+[click] Et on continue. À chaque essai, elle est prise en étau.
+
+[click] La formule dit cela pour n'importe quel jeu : le plus petit et le plus grand facteur encadrent la croissance. Pourquoi ? Si un tour multiplie tout par au plus bêta, k tours multiplient par au plus bêta puissance k. L'algorithme sait donc à tout moment quelle erreur il commet.
+
+> Si on demande le nom : encadrement de Collatz–Wielandt.
 -->
 
 ---
@@ -62,14 +75,13 @@ article: 2023 · Comment la calculer ?
 <ManimClip name="amortissement" alt="L'échange de deux coordonnées fait rebondir le point de part et d'autre de la diagonale ; amorti, il s'y pose et l'encadrement se referme" />
 
 <!--
-[1 min 10] Ne pas confondre avec l'oscillation de tout à l'heure : là, c'est la réponse elle-même qui risquait de ne pas exister. Ici elle existe, et c'est l'algorithme qui tourne en rond.
+[1 min 10]
 
-Le plus petit exemple où ça casse : un opérateur qui échange deux coordonnées. Les solutions sont sur la diagonale.
+Malheureusement, l'étau peut ne jamais se refermer. Attention, ce n'est pas l'oscillation de tout à l'heure : ici, la réponse existe. C'est l'algorithme qui tourne en rond. Voici le plus petit exemple : un opérateur qui échange deux coordonnées. Les solutions sont sur la diagonale, là où les deux sont égales.
 
-[clic] On itère : le point saute par-dessus la diagonale, revient, sans fin. À droite, l'encadrement est juste, mais ne se resserre jamais.
+[click] On itère. Le point saute par-dessus la diagonale, revient, saute encore. À droite, l'encadrement est juste, mais il ne se resserre jamais.
 
-[clic] Remède : ne pas aller jusqu'au bout du saut. Avec θ = 1/4, on fait trois quarts du chemin. L'écart est divisé par deux à chaque fois et l'encadrement se referme.
-La réponse n'a pas changé : un point qui ne bouge pas avec le grand saut ne bouge pas non plus avec le petit.
+[click] Le remède est simple : ne pas aller jusqu'au bout du saut. On garde un quart de l'ancien point, et on fait trois quarts du chemin. Cette fois, l'écart est divisé par deux à chaque itération, et l'encadrement se referme. A-t-on changé la réponse ? Non : un point qui ne bouge pas avec le grand saut ne bouge pas non plus avec le petit.
 -->
 
 ---
@@ -103,14 +115,17 @@ Converge si et seulement si $f(u) = \mu + u$ a une solution (<em>admis</em>). Cr
 </div>
 
 <!--
-[1 min] Trois mots, trois problèmes réglés.
+[1 min]
 
-Itérer + recentrer = la méthode de la puissance pour les matrices, ici sur un opérateur non linéaire.
-Amortir = Krasnoselskii–Mann. La méthode est connue : l'article de 2023 ne l'invente pas, il prouve sa vitesse (slide suivante).
-Chacun son rôle : amortir empêche de tourner en rond ; la croissance, elle, se lit sur l'encadrement.
+L'algorithme répète donc trois gestes. Un : itérer. On ajoute un tour devant, en appliquant f.
 
-[clic 3] f(u) = μ + u : un tour ajoute le même gain partout. Admis : théorème d'Ishikawa.
-Mise en garde : dans notre exemple entier, d1 vaut 1 et d2 vaut phi, donc pas de solution commune. Il faut d'abord isoler d2 et d3.
+[click] Deux : recentrer. Les valeurs grandissent sans fin, alors on retire le maximum à chaque étape. Seuls comptent les écarts entre états. Pour une matrice, c'est la méthode de la puissance.
+
+[click] Trois : amortir. On garde une part thêta de l'ancien point, pour ne pas sauter par-dessus la solution. C'est l'itération de Krasnoselskii et Mann, une méthode connue.
+
+[click] Les trois gestes tiennent sur une ligne. Et cela converge exactement quand il existe un point u où un tour ajoute le même gain, mu, à tous les états. Ce résultat, on l'admet. La croissance vaut alors exponentielle de mu.
+
+> Si on demande : le résultat admis est le théorème d'Ishikawa. Dans notre exemple entier, d1 vaut 1 et d2 vaut φ, donc il n'y a pas de solution commune : il faut d'abord isoler d2 et d3.
 -->
 
 ---
@@ -165,15 +180,21 @@ de l’ordre de $|\log\varepsilon|$
 <p v-click="4">Dans un jeu d’entropie, les lois sont une infinité : l’article adapte l’amortissement. <span class="muted">(annexe)</span></p>
 
 <!--
-[40 s] L'apport de 2023 n'est pas l'amortissement, c'est sa VITESSE.
+[40 s]
 
-[clic] Chaque décimale supplémentaire coûte le même prix.
+Alors, que fait l'article de 2023 ? Il donne la vitesse. Avant, pour être dix fois plus précis, il fallait dix fois plus d'itérations.
 
-[clic] Hypothèse exacte : quels que soient les choix fixes, une seule classe finale (« unichain »), et un nombre fini de choix. Pourquoi cela suffit : deux promeneurs qui peuvent attendre finissent par se rencontrer (slides 31 et 32, pour les questions).
+[click] Maintenant, il suffit d'un nombre fixe d'itérations en plus. Chaque décimale coûte le même prix.
 
-[clic] Être honnête sur la limite : vite en précision, pas toujours en taille.
+[click] Les conditions : un nombre fini de choix et, quels qu'ils soient, une seule région où le jeton puisse rester pour toujours.
 
-[clic] Tribun peut rendre une transition aussi improbable qu'il veut, donc le théorème ne s'applique pas tel quel. L'article amortit F au lieu de f, et demande que tous les états communiquent (slide 33).
+[click] Soyons honnêtes : avec beaucoup d'états, ce nombre fixe peut être énorme.
+
+[click] Et comme nos lois sont une infinité, l'article doit adapter l'amortissement. C'est en annexe.
+
+> Si on demande pourquoi une seule région suffit : deux promeneurs qui peuvent attendre finissent par se rencontrer (slides 31 et 32).
+>
+> Pour un jeu d'entropie : Tribun peut rendre une transition aussi improbable qu'il veut. L'article amortit F au lieu de f, et demande que tous les états communiquent (slide 33).
 -->
 
 ---
@@ -201,12 +222,15 @@ article: 2019 · Quand le calcul est-il rapide ?
 <p v-click="2"><strong>Théorème</strong> (2019). Temps polynomial quand le nombre d’états où Despote choisit est fixé. <span class="muted">Le cas général est ouvert.</span></p>
 
 <!--
-[1 min] Les courbes fines : ce que donne chaque choix possible. log-somme-exponentielle est convexe (Gibbs l'écrit comme un maximum de fonctions affines).
+[1 min]
 
-Tribun prend le max : on garde l'enveloppe du dessus, un seul creux. Despote prend le min : l'enveloppe du dessous, plusieurs creux.
+Dernière question : quand ce calcul est-il vraiment rapide ? En gris, ce que rapporte chaque choix possible : des courbes convexes, en forme de creux. Tribun prend le maximum. Il garde le dessus, et il n'y a qu'un seul creux : on descend, et on y est. Despote prend le minimum. Il garde le dessous, et là, il y a plusieurs creux : on peut se perdre.
 
-[clic] D'où l'idée : on fixe une politique de Despote, il ne reste que Tribun, donc un problème convexe. On recommence pour chaque politique, et on garde la plus petite valeur. Despote peut donc avoir de vrais choix, à condition que ce soit en peu d'états. Un choix fixe par état lui suffit, donc il y a un nombre fini de politiques.
-[clic] Admis : la méthode de l'ellipsoïde et l'écart minimal entre deux valeurs possibles. On sait que le problème est dans NP ∩ coNP.
+[click] Si Despote n'a aucun choix, il reste donc un seul problème convexe, résolu en temps polynomial. S'il a quelques choix, on les essaie tous : un problème convexe par politique, et on garde la plus petite valeur.
+
+[click] C'est le théorème de 2019 : le calcul est polynomial quand le nombre d'états où Despote choisit est fixé. Dans le cas général, personne ne sait.
+
+> Si on demande : log-somme-exponentielle est convexe, car Gibbs l'écrit comme un maximum de fonctions affines. Admis : la méthode de l'ellipsoïde et l'écart minimal entre deux valeurs possibles. Le problème est dans NP ∩ coNP.
 -->
 
 ---
@@ -226,25 +250,19 @@ partie: 3. Calcul et complexité
 <Fil v-click="4" :step="4" />
 
 <!--
-[1 min 10] Un article, une phrase. Ralentir : c'est ce que l'amphi doit emporter.
+[1 min 10]
 
-2019 : le marcheur, et le calcul rapide quand Despote a peu d'états où choisir.
-[clic] 2013 : la réponse existe.
-[clic] 2023 : on la calcule, avec une garantie de vitesse quand les états communiquent assez.
+Résumons : un article, une phrase. 2019 : compter des trajets, c'est payer un marcheur pour son imprévisibilité. Et le calcul est rapide si Despote choisit en peu d'états.
 
-[clic] La question ouverte.
+[click] 2013 : la croissance par tour existe, parce que la courbe ne peut pas osciller sans fin.
 
-[clic] Finir sur le fil, en entier : « On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Ce gain moyen existe. Et on sait le calculer. » Remercier, et rester sur cette slide pendant les questions.
+[click] 2023 : on la calcule avec une méthode connue, et une vitesse maintenant garantie. C'est rapide en précision, pas toujours en taille.
 
-Annexes : touche « g », puis le numéro (« o » pour la vue d'ensemble).
-26 plusieurs flèches : d'où vient l'entropie relative
-27 preuve de Gibbs
-28 φ payé en entropie
-29 preuve d'existence
-30 curseur θ : « l'amortissement accélère-t-il ? »
-31 les deux promeneurs
-32 facteur 1-θ^ℓ
-33 amortir un jeu d'entropie
-34 lexique
-35 applications et sources
+[click] Il reste une question ouverte : existe-t-il un algorithme polynomial pour tous les jeux d'entropie ?
+
+[click] Et si vous ne gardez qu'une chose, gardez celle-ci. *(lentement)* On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Ce gain moyen existe. Et on sait le calculer. *(pause)* Merci de votre attention. Nous sommes prêts pour vos questions.
+
+> Rester sur cette slide pendant les questions. Annexes : touche « g », puis le numéro (« o » pour la vue d'ensemble).
+>
+> 26 plusieurs flèches : d'où vient l'entropie relative · 27 preuve de Gibbs · 28 φ payé en entropie · 29 preuve d'existence · 30 curseur θ : « l'amortissement accélère-t-il ? » · 31 les deux promeneurs · 32 facteur 1 − θ^ℓ · 33 amortir un jeu d'entropie · 34 lexique · 35 applications et sources
 -->

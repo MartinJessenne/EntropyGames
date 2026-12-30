@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { longRunArcs, roundDown, roundUp, swapGaps, valuesUpTo, wordBrackets } from '../lib/game.js'
+import { discounted, entropy, longRunArcs, prisonOrWords, roundDown, roundUp, swapGaps, switchRate, valuesUpTo, walker, wordBrackets } from '../lib/game.js'
+import { readNotes, spokenWords } from '../lib/notes.js'
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)))
 const graph = read('../data/graph.json')
@@ -37,6 +38,31 @@ test('sans amortir, l’écart garde sa taille ; amorti, il s’éteint', () => 
   assert.ok(Math.abs(swapGaps(0.25, 9).at(-1)) < 0.01)
 })
 
+test('à pile ou face, trois mots sortent deux fois plus souvent ; avec sa part des mots, chacun a la même chance', () => {
+  const coin = walker(3, true)
+  assert.deepEqual(coin.words, ['AAA', 'AAB', 'ABA', 'BAA', 'BAB'])
+  assert.deepEqual(coin.chances, [1 / 8, 1 / 8, 1 / 4, 1 / 4, 1 / 4])
+  const fair = walker(3, false)
+  assert.deepEqual(fair.choices.get('A'), [3, 5])
+  fair.chances.forEach(chance => assert.ok(Math.abs(chance - 1 / 5) < 1e-12))
+  assert.ok(entropy(coin.chances) < entropy(fair.chances))
+  assert.ok(Math.abs(entropy(fair.chances) - Math.log2(5)) < 1e-12)
+})
+
+test('le gain par tour d’une partie arrêtée au hasard tend vers log φ quand le taux d’arrêt tend vers 0', () => {
+  const gaps = [1 / 6, 1 / 60, 1 / 600].map(rate => Math.abs(rate * discounted(graph.arcs, rate).d3 - Math.log(GOLDEN)))
+  assert.ok(gaps[0] > gaps[1] && gaps[1] > gaps[2] && gaps[2] < 0.001)
+})
+
+test('Despote laisse jouer dans une partie courte, enferme dans une partie longue, et ne change d’avis qu’une fois', () => {
+  const rate = switchRate(graph.arcs)
+  for (let i = 1; i <= 100; i++) {
+    const { prison, words } = prisonOrWords(graph.arcs, i / 100)
+    assert.equal(prison < words, i / 100 < rate)
+  }
+  assert.equal(rate.toFixed(2), '0.44')
+})
+
 test('aucune formule dans un bloc HTML d’une ligne, où elle resterait en texte brut', () => {
   assert.deepEqual(pages.split('\n').filter(line => /^<(p|div|li|td|h\d)\b.*\$/.test(line)), [])
 })
@@ -51,10 +77,12 @@ test('chaque clip cité existe, avec une image fixe par arrêt', () => {
 })
 
 test('les durées écrites dans les notes font 25 minutes', () => {
-  const talk = ['../slides.md', '../pages/part1-game.md', '../pages/part2-log-existence.md', '../pages/part3-compute.md']
-    .map(path => readFileSync(new URL(path, import.meta.url), 'utf8')).join('\n')
-  const spoken = [...talk.matchAll(/^\[(?:(\d+) min)?(?: ?(\d+))?(?: s)?(?: avec le tableau)?\]/gm)]
-  const seconds = spoken.reduce((sum, [, min = 0, s = 0]) => sum + 60 * min + Number(s), 0)
-  assert.equal(spoken.length, 25)
-  assert.equal(seconds, 25 * 60)
+  const notes = readNotes()
+  assert.equal(notes.length, 25)
+  assert.equal(notes.reduce((sum, { seconds }) => sum + seconds, 0), 25 * 60)
+})
+
+test('chaque texte se dit dans sa durée, à 150 mots par minute au plus', () => {
+  const tooLong = readNotes().filter(({ seconds, text }) => 60 * spokenWords(text).length / seconds > 150)
+  assert.deepEqual(tooLong.map(({ title }) => title), [])
 })

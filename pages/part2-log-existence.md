@@ -26,39 +26,40 @@ $$\log(\text{nombre de trajets}) \;=\; \text{entropie du marcheur le plus impré
 <p v-click="3" style="margin-top: 30px">Et cette entropie <strong>se paie tour par tour</strong> : des possibilités qui se multiplient deviennent des gains qui s’ajoutent.</p>
 
 <!--
-[1 min] C'est LE changement de point de vue de l'exposé, prendre son temps.
+[1 min] *(Orateur 2)*
 
-Remplacer « combien de trajets ? » par « à quel point est-il difficile de deviner le trajet ? ».
-[clic] Uniforme = le plus imprévisible. Entropie de la loi uniforme sur W objets : log W.
-[clic] Donc compter = mesurer l'imprévisibilité maximale.
-[clic] phi^k devient k log phi : un gain de log phi à chaque tour. On connaît bien les jeux où l'on additionne des gains.
+Merci. On va changer de question. Jusqu'ici, on demandait : combien de trajets ? Imaginez maintenant un marcheur qui en tire un au hasard, sans vous dire lequel. À vous de parier. La nouvelle question, c'est : à quel point est-il difficile à deviner ?
+
+[click] Le pire pour vous, c'est qu'il donne la même chance à tous les trajets. Son imprévisibilité, qu'on appelle l'entropie, vaut alors le logarithme du nombre de trajets.
+
+[click] Donc compter les trajets, ou mesurer le marcheur le plus imprévisible, c'est la même chose, au logarithme près.
+
+[click] Pourquoi faire ce détour ? Parce qu'un logarithme transforme les produits en sommes. Des trajets qui se multiplient à chaque tour deviennent un gain qui s'ajoute à chaque tour. Et les jeux où l'on additionne des gains, on les connaît bien.
 -->
 
 ---
-layout: clip
 partie: 2. Logarithme et existence
 article: 2019 · Est-ce un jeu nouveau ?
 ---
 
 # Le marcheur ne joue pas à pile ou face
 
-<ManimClip name="marcheur" alt="Treize mots de cinq lettres : 8 commencent par A, 5 par B. Le marcheur écrit A avec probabilité 8/13, puis 1/φ à la limite" />
+<TwoWalkers />
 
-<p v-click="3" class="retenir">Il arbitre : être imprévisible <strong>maintenant</strong>, ou garder plus de liberté <strong>ensuite</strong>.</p>
-
-<style>
-.slidev-layout .retenir { position: absolute; inset: auto 46px 36px; margin: 0; text-align: center; }
-</style>
+<p v-click="3" style="margin-top: 14px; text-align: center">Il arbitre : être imprévisible <strong>maintenant</strong>, ou garder plus de liberté <strong>ensuite</strong>.</p>
 
 <!--
-[1 min 15] Treize mots de cinq lettres sont permis. Un ticket chacun.
+[1 min 15]
 
-[clic] AVANT de cliquer, demander : « à la première lettre, il joue à pile ou face ? » Non : 8 tickets commencent par A, 5 par B. Écrire B oblige à écrire A ensuite, donc B mène à moins d'avenir.
+Mais comment être aussi imprévisible, quand on avance lettre par lettre ? Reprenons les mots de trois lettres sans deux B d'affilée. Il y en a cinq. Première idée : jouer chaque lettre à pile ou face. Est-ce que les cinq mots ont la même chance ? *(laisser trois secondes)*
 
-[clic] On recommence à chaque ligne. Les billes tombent au hasard avec ces proportions : chaque mot en reçoit autant. (Les billes montrent des tirages équilibrés, pas une simulation statistique.)
+[click] Non. Après un B, le A est forcé. Ces mots-là ont un tirage de moins, donc ils sortent deux fois plus souvent. Et vous, vous pariez dessus.
 
-[clic] Avec des mots très longs, 1/phi et 1/phi².
-Lire la phrase affichée. Piège : il ne cherche pas la lettre la moins prévisible, ce serait pile ou face. C'est le mot ENTIER qui doit être le moins prévisible possible.
+[click] La bonne méthode : donner à chaque lettre sa part des mots. Trois mots sur cinq commencent par A, donc on tire A trois fois sur cinq. Puis on recommence avec les mots qui restent. À la fin, chaque mot a exactement une chance sur cinq. On ne peut pas faire plus imprévisible.
+
+[click] Regardez le prix à payer : la première lettre est un peu plus facile à deviner qu'à pile ou face. Le marcheur arbitre. Soit il est imprévisible maintenant, soit il garde plus de liberté pour la suite.
+
+> Si on demande pour des mots très longs : la part de A tend vers 1/φ, environ 0,62.
 -->
 
 ---
@@ -96,16 +97,27 @@ Ici $\log$ est le logarithme népérien, l’inverse de $e^x$. Diviser par $\ln 
 <p v-click="2" class="muted">Preuve au tableau, en trois lignes.</p>
 
 <!--
-[1 min 40 avec le tableau] x_d' = log du nombre de trajets qui restent depuis d'. Lire les deux accolades avec les mots de la slide précédente AVANT de lire les symboles.
-Dire le changement d'unité : la première partie comptait en bits (0,69 par lettre), ici log phi vaut 0,48.
+[1 min 40 avec le tableau]
 
-[clic] La loi optimale : e^x compte les trajets qui passent par d'. C'est le 8/13 de tout à l'heure, et c'est un softmax.
+Cet arbitrage a une formule, celle de Gibbs. À gauche, en vert, le logarithme du comptage. Ici, x d prime, c'est le logarithme du nombre de trajets qui restent depuis d prime. À droite, le marcheur choisit sa loi q pour maximiser deux termes : la liberté qu'il garde ensuite, et son imprévisibilité maintenant. À partir d'ici, le logarithme est népérien.
 
-[clic] AU TABLEAU :
-1. Regrouper : Σ q x + H(q) = Σ q log( e^x / q ).
-2. Jensen, le log est concave : ≤ log Σ q · (e^x / q) = log Σ e^x.
-3. Égalité quand e^x / q ne dépend pas de d', donc q proportionnel à e^x.
-(La version écrite, avec des poids, est slide 27.)
+[click] La meilleure loi donne à chaque issue sa part de l'avenir : q est proportionnel à exponentielle de x. Ce sont nos trois cinquièmes de tout à l'heure. Vous avez peut-être reconnu un softmax.
+
+[click] La preuve tient en trois lignes. *(Aller au tableau, écrire en parlant.)*
+
+Un : je rassemble les deux termes. J'obtiens la somme des q fois le logarithme de : exponentielle de x, divisé par q.
+
+Deux : le logarithme est concave. Donc, par Jensen, la moyenne des logarithmes est plus petite que le logarithme de la moyenne. Les q se simplifient, et il reste le logarithme de la somme des exponentielles.
+
+Trois : on a égalité quand le rapport est constant, donc quand q est proportionnel à exponentielle de x. C'est exactement la formule.
+
+> À écrire au tableau :
+>
+> 1. Σ q x + H(q) = Σ q log(eˣ / q)
+> 2. ≤ log Σ q · (eˣ / q) = log Σ eˣ
+> 3. égalité ⇔ q ∝ eˣ
+>
+> Si on demande l'unité : log φ vaut 0,69 en bits et 0,48 en népérien. La version avec des poids est slide 27.
 -->
 
 ---
@@ -146,79 +158,21 @@ Un gain, plus la moyenne de la suite : c’est un <strong>jeu à paiement moyen<
 <Fil v-click="5" :step="2" />
 
 <!--
-[1 min 30] Réponse à la première question (2019) : non, le jeu n'est pas nouveau.
+[1 min 30]
 
-[clic] Bien dire qui fait quoi. Ce n'est PAS Peuple qui choisit la loi : Peuple a disparu. Tribun joue deux fois, la flèche puis la loi, et le hasard tire selon cette loi.
-[clic] C'est l'équation de Bellman, à deux joueurs, sans facteur d'escompte.
+On remplace, dans notre jeu. Avant, Peuple prenait toutes les issues à la fois, et on comptait.
 
-[clic] « Paiement moyen » : on regarde le gain moyen par tour, (1/k) log V^k.
+[click] Après, Peuple a disparu. Attention à qui fait quoi : la loi q, c'est Tribun qui la choisit, parce que c'est un maximum, et que c'est lui qui maximise. Il joue donc deux fois : d'abord la flèche, puis la loi. Ensuite, le hasard tire l'issue selon cette loi.
 
-[clic] LE piège. On ne peut pas dire « jeu classique, donc théorèmes classiques » : Tribun a une INFINITÉ de lois à sa disposition. L'existence de la limite ne se déduit donc pas des résultats connus : c'est la deuxième question.
+[click] Voici l'opérateur, en logarithme. Despote minimise, Tribun maximise deux fois. Dans la parenthèse, il y a d'abord le gain du tour : c'est l'entropie de la loi choisie. Puis la moyenne de ce qui vient ensuite. C'est l'équation de Bellman d'un jeu à deux joueurs.
 
-[clic] Le fil : « On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. » Reste : ce gain moyen existe-t-il ?
+[click] Un jeu où l'on regarde le gain moyen par tour, cela porte un nom : c'est un jeu à paiement moyen. Donc non, ce n'est pas un jeu nouveau. C'est la réponse de 2019.
 
-Si on demande : dans l'article, chaque flèche a un poids, et le gain devient une entropie relative, ou Kullback–Leibler (slide 26). L'idée du marcheur s'appuie sur Donsker et Varadhan et sur le contrôle sensible au risque ; l'article de 2019 l'étend à deux joueurs.
--->
+[click] On a envie de dire : jeu classique, donc théorèmes classiques, donc c'est fini. Eh bien non. Tribun a une infinité de lois à sa disposition, et les théorèmes classiques supposent un nombre fini de choix.
 
----
-layout: clip
-partie: 2. Logarithme et existence
-article: 2013 · La croissance existe-t-elle ?
----
+[click] Où en est-on ? On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Reste à savoir si ce gain moyen existe.
 
-# Et si le gain par tour hésitait sans fin&nbsp;?
-
-<ManimClip name="oscillation" alt="sin(ln λ) garde la même allure à tous les grossissements près de zéro ; une courbe sage devient plate et montre sa limite" />
-
-<!--
-[1 min] Les joueurs pourraient changer d'avis sans fin quand la partie s'allonge. λ petit = partie longue. On cherche la limite à gauche, en 0.
-
-[clic] On zoome vers 0, environ 500 fois à chaque coup : EXACTEMENT la même courbe. Elle est bornée, et pourtant elle ne se fixe jamais. Ce danger est réel : Vigeral a construit un jeu dont la valeur n'a pas de limite.
-
-[clic] Une courbe sage peut osciller aussi, mais un nombre fini de fois.
-
-[clic] En zoomant, les oscillations sortent du cadre. Il reste un bout monotone : monotone et borné, donc une limite.
--->
-
----
-partie: 2. Logarithme et existence
-article: 2013 · La croissance existe-t-elle ?
----
-
-# On interdit les oscillations infinies
-
-<TameSets />
-
-<div class="cols" style="margin-top: 22px">
-<div v-click="1">
-
-**Une famille riche.** Polynômes, *et*, *ou*, *non*, *il existe* : on peut y décrire « le $w$ qui résout l’équation ».
-
-</div>
-<div v-click="2">
-
-**Mais sage.** Sur la droite, seulement des unions finies d’intervalles. C’est une **structure o-minimale**.
-
-</div>
-</div>
-
-<div v-click="3" class="formal" style="margin-top: 14px">
-
-**1976**, nombre fini de choix : des polynômes suffisent.
-
-**2013** : on admet aussi $\exp$ et $\log$, dont notre $f$ a besoin. La courbe du gain par tour reste sage (Wilkie, <em>admis</em>).
-
-</div>
-
-<!--
-[1 min] L'article de 2013. Donner le mot « o-minimal » seulement après les deux dessins.
-
-[clic] Riche : le gain par tour n'a pas de formule, on ne le connaît que par une équation. Il faut une famille stable par « il existe ».
-[clic] Sage : l'ensemble des zéros de sin(ln λ) est une infinité de points isolés, donc exclu.
-[clic] Pourquoi un nouvel article ? En 1976, Bewley et Kohlberg règlent le cas d'un nombre fini de choix : des équations polynomiales décrivent tout, donc pas d'oscillation sans fin. Avec une infinité de lois, l'exponentielle et le logarithme apparaissent. 2013 garde le raisonnement et élargit la famille de fonctions.
-ADMIS, le dire : le théorème de Wilkie (l'exponentielle est permise), et le fait qu'une fonction d'une variable y est monotone près de 0.
-
-Si on demande : Wilkie ajoute l'exponentielle en 1996, et le logarithme suit, car c'est son inverse.
+> Si on demande : dans l'article, chaque flèche a un poids, et le gain devient une entropie relative, ou Kullback–Leibler (slide 26). L'idée du marcheur s'appuie sur Donsker et Varadhan et sur le contrôle sensible au risque ; l'article de 2019 l'étend à deux joueurs.
 -->
 
 ---
@@ -230,35 +184,104 @@ article: 2013 · La croissance existe-t-elle ?
 
 <TwoHorizons />
 
-<div class="cols" style="margin-top: 28px">
-<div v-click="1">
+<div v-click="2" class="cols" style="margin-top: 14px">
+<div>
 
-**L’arrêt au hasard est facile.** S’arrêter avec probabilité $\lambda$ à chaque tour, c’est escompter :
-
-$$w_\lambda = f\big((1-\lambda)\,w_\lambda\big)$$
-
-contraction, donc une seule solution.
+$$\underbrace{f^k(0)}_{k\text{ tours}} = f\big(\underbrace{f^{k-1}(0)}_{k-1\text{ tours}}\big)$$
 
 </div>
-<div v-click="2">
+<div>
 
-**On compare les gains par tour.**
+$$\underbrace{w_\lambda}_{\text{la partie}} = f\big((1-\lambda)\,\underbrace{w_\lambda}_{\text{la même}}\big)$$
 
-$$v_\lambda = \lambda\,w_\lambda \qquad \text{contre} \qquad \tfrac1k f^k(0)$$
+</div>
+</div>
 
-avec $\lambda = 1/k$.
+<div v-click="3" class="formal" style="margin-top: 14px">
+
+λ est la chance d’arrêt : la partie dure $1/\lambda$ tours en moyenne, et rapporte $v_\lambda = \lambda\,w_\lambda$ **par tour**. Vers quoi va $v_\lambda$ quand λ tend vers 0 ?
+
+</div>
+
+<!--
+[1 min]
+
+Avec six tours pile, c'est pénible. À six tours de la fin, on ne joue pas comme au dernier tour. Chaque case est donc un autre problème.
+
+[click] L'astuce, c'est de ne plus fixer la durée. Après chaque tour, on lance un dé, et le six arrête tout. J'ai déjà joué dix tours sans faire de six : combien en reste-t-il en moyenne ? Toujours six, parce que le dé ne se souvient de rien. On revient donc à la même case.
+
+[click] À gauche, il faut dérouler toute la chaîne. À droite, la même inconnue est des deux côtés : une seule équation suffit.
+
+[click] Lambda, c'est la chance d'arrêt. La partie dure un sur lambda tours en moyenne, donc le gain par tour, c'est lambda fois w. Petit lambda, longue partie. Toute la question est là : que se passe-t-il quand lambda tend vers zéro ?
+
+> Si on demande pourquoi 1 − λ est à l'intérieur de f : le tour en cours est encaissé à coup sûr, seule la suite risque de ne pas avoir lieu.
+>
+> Pourquoi w existe et est unique : f n'écarte jamais deux points et 1 − λ < 1, donc x ↦ f((1 − λ)x) est une contraction.
+>
+> Pourquoi 1/λ tours : si M est la durée moyenne, M = 1 + (1 − λ)M.
+-->
+
+---
+layout: clip
+partie: 2. Logarithme et existence
+article: 2013 · La croissance existe-t-elle ?
+---
+
+# Et si le gain par tour hésitait sans fin&nbsp;?
+
+<ManimClip name="oscillation" alt="sin(6 ln λ) garde la même allure à tous les grossissements près de zéro ; une courbe sage devient plate et montre sa limite" />
+
+<!--
+[1 min]
+
+Voici ce qu'on redoute. En abscisse, lambda : les parties très longues sont tout à gauche, vers zéro. Cette courbe oscille de plus en plus vite quand on s'en approche.
+
+[click] On zoome vers zéro, environ cinq cents fois, puis encore cinq cents fois. On retombe exactement sur la même courbe. Elle reste bornée, et pourtant elle ne se fixe jamais : elle n'a pas de limite. Ce danger est réel : Vigeral, l'un des auteurs, a construit un jeu où cela arrive.
+
+[click] Une courbe sage a le droit d'osciller, elle aussi, mais un nombre fini de fois.
+
+[click] Alors, quand on zoome, les oscillations sortent du cadre. Il ne reste qu'un morceau monotone. Monotone et borné : il a donc une limite. Toute la question devient : est-ce que notre courbe est sage ?
+-->
+
+---
+partie: 2. Logarithme et existence
+article: 2013 · La croissance existe-t-elle ?
+---
+
+# On interdit les oscillations infinies
+
+<p class="muted" style="margin-bottom: 8px">Pour quels λ le gain par tour dépasse-t-il un niveau donné&nbsp;?</p>
+
+<TameSets />
+
+<p v-click="1" style="margin: 14px 0 8px"><strong>Structure o-minimale</strong> : une famille d’ensembles assez riche pour décrire notre courbe, mais où chacun, sur la droite, n’a qu’un nombre <strong>fini</strong> de morceaux.</p>
+
+<p v-click="2" style="margin-bottom: 0">Près de 0, la courbe reste donc du même côté de tout niveau : <strong>elle a une limite</strong>.</p>
+
+<div v-click="3" class="formal rows" style="margin-top: 14px; row-gap: 6px">
+<div><strong>1976</strong></div><div>Nombre fini de choix : des polynômes suffisent.</div>
+<div><strong>2013</strong></div>
+<div>
+
+On ajoute $\exp$ et $\log$, dont notre $f$ a besoin (Wilkie, <em>admis</em>).
 
 </div>
 </div>
 
 <!--
-[1 min] L'idée de la preuve : remplacer un jeu difficile par un jeu facile qui dure à peu près autant.
+[1 min]
 
-Haut : k tours pleins. Bas : chaque tour a une chance de plus en plus faible d'être joué ; la durée moyenne est k.
+C'est l'idée de l'article de 2013. Prenez un niveau, en pointillés, et demandez : pour quels lambda la courbe passe-t-elle au-dessus ? La réponse est dessinée sur l'axe. À gauche, une infinité de morceaux, qui s'accumulent vers zéro. À droite, seulement deux.
 
-[clic] L'escompte donne un facteur 1-λ < 1, donc une contraction, donc un point fixe unique.
-Pourquoi 1-λ est DANS f : f contient déjà le gain du tour, qui est encaissé à coup sûr. Seule la suite risque de ne pas avoir lieu.
-[clic] w est un gain total sur environ 1/λ tours, donc le gain PAR tour est λw. C'est la courbe v_λ dont on vient de parler.
+[click] Une structure o-minimale, c'est une famille d'ensembles assez riche pour décrire notre courbe, mais qui interdit le dessin de gauche : sur la droite, toujours un nombre fini de morceaux.
+
+[click] Du coup, assez près de zéro, la courbe ne traverse plus le niveau. C'est vrai pour tous les niveaux, donc elle se fixe.
+
+[click] Avec un nombre fini de choix, on le savait depuis 1976, grâce aux polynômes. Nos lois sont une infinité, et elles font entrer l'exponentielle et le logarithme. L'article a le droit de les ajouter grâce à un théorème de Wilkie, que l'on admet.
+
+> Si on demande « assez riche » : le gain par tour n'a pas de formule, on ne le connaît que par une équation. Il faut pouvoir dire « le w qui résout l'équation ».
+>
+> 1976 : Bewley et Kohlberg. Wilkie, 1996, pour l'exponentielle ; le logarithme suit, car c'est son inverse. Admis aussi : une fonction d'une variable y est monotone près de 0.
 -->
 
 ---
@@ -272,7 +295,7 @@ article: 2013 · La croissance existe-t-elle ?
 
 1. <strong>Elle reste bornée.</strong> Le gain par tour $v_\lambda$ ne dépasse pas $\|f(0)\|$.
 2. <strong>Elle n’hésite pas.</strong> $v_\lambda$ est monotone près de 0 : elle converge, et son trajet total est fini.
-3. <strong>L’écart s’efface.</strong> $f$ n’écarte jamais deux points : d’un tour au suivant, l’écart ne grossit que de ce dont $v_\lambda$ a bougé. Rapporté à $k$, il tend vers 0.
+3. <strong>Retour aux k tours pile.</strong> Trajet fini, et $f$ n’écarte jamais deux points : l’écart entre $\frac1k f^k(0)$ et $v_{1/k}$ tend vers 0. Même limite.
 
 </v-clicks>
 
@@ -287,11 +310,21 @@ Dans tout jeu d’entropie, $V^\infty_d = \lim_k (V^k_d)^{1/k}$ existe pour chaq
 <Fil v-click="5" :step="3" />
 
 <!--
-[1 min] Une phrase par étape, sans calcul. La preuve complète est en annexe.
+[1 min]
 
-Non expansif : f est monotone et f(x+c) = f(x)+c, donc si x et y diffèrent d'au plus c, leurs images aussi.
+On peut assembler la preuve, en trois étapes.
 
-[clic 4] Lire le théorème.
+[click] Un : le gain par tour reste borné. Il ne dépasse pas ce qu'on peut gagner en un seul tour.
 
-[clic 5] Le fil : « On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Ce gain moyen existe. » Transition vers le troisième orateur : « reste à le calculer ».
+[click] Deux : il n'hésite pas. Près de zéro, il est monotone, donc il converge. Et le chemin qu'il parcourt est de longueur finie.
+
+[click] Trois : on oublie le dé, et on revient aux k tours pile. L'opérateur f n'écarte jamais deux points, et le chemin est fini. Donc l'écart entre les deux gains par tour tend vers zéro : ils ont la même limite. Le calcul complet est en annexe.
+
+[click] D'où le théorème de 2013 : dans tout jeu d'entropie, la croissance par tour existe, pour chaque départ.
+
+[click] On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Ce gain moyen existe. Reste à le calculer : je laisse la parole à [prénom].
+
+> Si on demande « non expansif » : f est monotone et f(x + c) = f(x) + c. Si x et y diffèrent d'au plus c, leurs images aussi.
+>
+> Pour l'étape 3 : d'un tour au suivant, l'écart entre les deux gains totaux ne grossit que de ce dont v a bougé. Divisé par k, il s'efface (slide 29).
 -->

@@ -23,9 +23,9 @@ layout: cover
 <p class="muted small">2013 : Bolte, Gaubert, Vigeral<br>2019 : Akian, Gaubert, Grand-Clément, Guillaud<br>2023 : Akian, Gaubert, Naepels, Terver</p>
 
 <!--
-[20 s] Se présenter, puis lire la question à voix haute.
+[20 s] *(Orateur 1)*
 
-« Pendant 25 minutes, une seule question : quand un système avance étape par étape, et que deux personnes tirent dessus en sens contraire, à quelle vitesse avance-t-il ? »
+Bonjour à tous. Nous sommes [prénom], [prénom] et [prénom]. Pendant vingt-cinq minutes, on va suivre une seule question. Un système avance étape par étape, et deux personnes tirent dessus en sens contraire. À quelle vitesse avance-t-il ?
 -->
 
 ---

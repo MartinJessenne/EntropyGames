@@ -21,7 +21,7 @@ Avec les 20 secondes de la page de titre, les durées écrites dans les notes fo
 
 ### Le fil
 
-Une phrase revient mot pour mot à la fin de chaque étape, avec un cran de plus (`<Fil :step="n" />`) : « On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Ce gain moyen existe. Et on sait le calculer. » Le pied de page rappelle l'article dont on parle (`article:` en tête de slide).
+Une phrase revient mot pour mot à la fin des étapes, avec un cran de plus (`<Fil :step="n" />`) : « On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Ce gain moyen existe. Et on sait le calculer. » Le pied de page rappelle l'article dont on parle (`article:` en tête de slide).
 
 ---
 
@@ -34,9 +34,23 @@ npm test           # nombres affichés, durée totale, clips présents, formules
 npm run build      # site statique dans dist/
 npm run preview    # sert dist/ en local, sans réseau
 npm run export     # PDF de secours : dist/jeux-entropie.pdf
+npm run script     # texte à dire, une partie par orateur : dist/script.pdf
 ```
 
-Pendant l'exposé : `espace` ou `→` pour avancer, `o` pour la vue d'ensemble, `g` pour aller à un numéro. Le mode présentateur (icône dans la barre du bas, ou `/#/presenter/1`) montre les notes, avec le texte à dire et la durée de chaque slide, et le chronomètre.
+Pendant l'exposé : `espace` ou `→` pour avancer, `o` pour la vue d'ensemble, `g` pour aller à un numéro. Le mode présentateur (icône dans la barre du bas, ou `/#/presenter/1`) montre le script et le chronomètre.
+
+### Le script
+
+Les notes de chaque slide contiennent le texte exact à dire, et le mode présentateur surligne le passage du clic en cours. Pour l'imprimer : `npm run script`.
+
+| Dans une note | Sens |
+| :--- | :--- |
+| `[1 min 15]` | Durée de la slide, en première ligne |
+| `[click]` | Cliquer, puis dire la suite |
+| `*(laisser deux secondes)*` | Un geste ou un silence, pas un texte à dire |
+| `> Si on demande…` | Réponse prête pour les questions, à ne pas dire pendant l'exposé |
+
+`npm test` vérifie que chaque texte se dit dans sa durée, à 150 mots par minute au plus.
 
 **Le jour J** : `npm run build && npm run preview`, sans Wi-Fi. Ouvrir `dist/index.html` par un double-clic ne marche pas : le navigateur refuse de charger les modules hors d'un serveur. Garder aussi le PDF sur une clé.
 
@@ -47,18 +61,17 @@ Pendant l'exposé : `espace` ou `→` pour avancer, `o` pour la vue d'ensemble, 
 | Brique | Outil | Rôle |
 | :--- | :--- | :--- |
 | **Slides** | **Slidev** (Markdown + KaTeX + Vue) | Texte, formules, apparitions pas à pas, mode présentateur |
-| **Animations** | **Manim** (`animations/`) | Six clips courts, avancés clic par clic |
+| **Animations** | **Manim** (`animations/`) | Cinq clips courts, avancés clic par clic |
 | **Schémas** | **Composants Vue / SVG** (`components/`) | Figures, et deux démonstrations à manipuler : retirer une flèche à Despote, régler θ |
 | **Aperçu** | **GitHub Pages** | Publication à chaque push sur `main` |
 
-### Les six clips
+### Les cinq clips
 
 | Clip | Ce qu'il fait voir |
 | :--- | :--- |
 | `mots` | Une règle coupe des branches, le facteur par lettre tombe de 2 à φ |
 | `jetons` | Le jeton se dédouble quand Peuple a le choix : compter les jetons, c'est compter les trajets |
-| `marcheur` | La bonne loi donne à chaque lettre sa part des mots qui restent |
-| `oscillation` | sin(ln λ) se reproduit à chaque zoom ; une courbe sage finit par se poser |
+| `oscillation` | sin(6 ln λ) se reproduit à chaque zoom ; une courbe sage finit par se poser |
 | `amortissement` | Sauter par-dessus la solution, ou s'arrêter en chemin |
 | `promeneurs` | Deux promeneurs se croisent sans fin, sauf si l'un peut attendre |
 
@@ -84,6 +97,8 @@ pages/part3-compute.md       # partie 3 : calcul et complexité
 pages/annexes.md             # pour les questions
 components/  layouts/  styles/  slide-top.vue
 lib/game.js                  # le jeu résolu en JavaScript, utilisé par les composants
+lib/notes.js                 # le script lu dans les notes, pour les tests et l'impression
+scripts/print-script.js      # le script en PDF, une partie par orateur
 data/graph.json              # le graphe de l'exemple, commun à Manim et aux composants
 animations/                  # scènes Manim
 public/videos/               # clips rendus et images fixes

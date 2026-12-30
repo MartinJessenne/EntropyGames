@@ -7,6 +7,7 @@
     "build": "slidev build",
     "preview": "vite preview --outDir dist",
     "export": "slidev export --output dist/jeux-entropie.pdf",
+    "script": "node scripts/print-script.js",
     "test": "node --test tests/*.test.js"
   },
   "dependencies": {

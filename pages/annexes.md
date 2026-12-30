@@ -145,9 +145,9 @@ partie: Annexe
 <!--
 Pourquoi l'amortissement marche-t-il en général, et à quelle vitesse ? Une fois les choix fixés, un jeton se promène au hasard d'état en état. Deux départs différents = deux promeneurs.
 
-[clic 0] Ils se croisent sans fin, comme le point qui saute par-dessus la diagonale.
+Ils se croisent sans fin, comme le point qui saute par-dessus la diagonale.
 
-[clic] Amortir = rester sur place avec probabilité θ. L'un attend, l'autre arrive : même place, donc même avenir. Le départ est oublié, donc l'écart entre les deux états s'éteint.
+[click] Amortir = rester sur place avec probabilité θ. L'un attend, l'autre arrive : même place, donc même avenir. Le départ est oublié, donc l'écart entre les deux états s'éteint.
 -->
 
 ---

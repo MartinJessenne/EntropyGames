@@ -11,11 +11,13 @@ partie: 1. Le jeu
 </div>
 
 <!--
-[45 s] Partir du cours : dans une ligne de trains, on ne retient pas chaque date de départ, on retient le temps de cycle.
+[45 s]
 
-[clic] Même geste pour une population : on oublie le détail, on garde le facteur par an.
+Cette question, vous la connaissez déjà. Quand des trains s'attendent les uns les autres, on ne retient pas chaque heure de départ. On retient un seul nombre : le temps de cycle, ce qui s'ajoute à chaque tour.
 
-[clic] Notre objet : la liberté de quelqu'un. On la mesure en comptant ce qu'il pourrait faire, et on demande encore le facteur par étape.
+[click] Pour une population, c'est pareil. Chaque année, on multiplie par la même matrice, et on retient un seul nombre : la plus grande valeur propre, le facteur par an.
+
+[click] Nous, on va mesurer une liberté. La liberté de quelqu'un, c'est le nombre de choses qu'il pourrait faire. Et on pose la même question : à chaque étape, par combien ce nombre est-il multiplié ?
 -->
 
 ---
@@ -28,11 +30,13 @@ partie: 1. Le jeu
 <ManimClip name="mots" alt="Arbre des mots en A et B : 2, 4, 8, 16 mots sans règle ; 2, 3, 5, 8 quand deux B d'affilée sont interdits" />
 
 <!--
-[1 min 15] On écrit des mots avec A et B. Sans règle : deux choix par lettre, donc fois 2 à chaque lettre.
+[1 min 15]
 
-[clic] Une seule règle : jamais deux B d'affilée. Des branches entières tombent. Laisser le public reconnaître 2, 3, 5, 8.
+Commençons par un exemple minuscule. On écrit des mots avec deux lettres, A et B. Sans aucune règle, j'ai deux choix à chaque lettre. Donc deux mots d'une lettre, quatre mots de deux lettres, puis huit, puis seize. À chaque lettre, on multiplie par deux.
 
-[clic] Le facteur hésite, puis se stabilise vers le nombre d'or. Dire : « avec la règle, on a 1,618 choix par lettre au lieu de 2 ».
+[click] Maintenant, j'ajoute une seule règle : jamais deux B d'affilée. Des branches entières tombent, parce qu'après un B, je suis obligé d'écrire un A. Il reste deux mots, puis trois, puis cinq, puis huit. *(laisser deux secondes)* Vous avez reconnu Fibonacci.
+
+[click] Regardez le facteur, en bas. Il hésite : un virgule cinq, puis un virgule soixante-sept, puis un virgule six. Si on continue, il se stabilise vers un virgule six cent dix-huit : c'est le nombre d'or, phi. Autrement dit, avec cette règle, tout se passe comme si on n'avait plus deux choix par lettre, mais un virgule six cent dix-huit. Ce n'est même pas un nombre entier, et c'est pourtant lui qui décrit la croissance.
 -->
 
 ---
@@ -73,11 +77,13 @@ $$\text{entropie}\quad \log_2 \varphi \approx 0{,}69$$
 </style>
 
 <!--
-[45 s] L'image d'abord : une barre pleine, c'est une lettre totalement libre. La règle en retire environ un tiers.
+[45 s]
 
-[clic] Ensuite seulement la formule. Après un A on écrit A, et il reste k-1 lettres libres ; ou B puis A forcé, et il en reste k-2. C'est Fibonacci.
-La racine k-ième efface les constantes : elle ne garde que le facteur par lettre.
-Pour désigner un mot parmi W, il faut log2(W) bits : c'est pour cela que le logarithme s'appelle une entropie.
+On peut lire ce nombre comme un prix. Une barre pleine, c'est une lettre totalement libre : elle porte un bit. Avec la règle, il n'en reste que zéro virgule soixante-neuf. La règle nous a donc confisqué presque un tiers de notre liberté.
+
+[click] Voici d'où cela vient. Après un A, soit j'écris encore un A, et il me reste k moins une lettres libres. Soit j'écris un B, le A suivant est forcé, et il en reste k moins deux. C'est bien Fibonacci. La racine k-ième ne garde que le facteur par lettre. Et son logarithme s'appelle l'entropie : c'est le nombre de bits par lettre.
+
+> Si on demande pourquoi un logarithme : pour désigner un mot parmi W, il faut log₂(W) bits.
 -->
 
 ---
@@ -103,11 +109,17 @@ partie: 1. Le jeu
 </style>
 
 <!--
-[45 s] Fable d'Asarin et ses coauteurs, 2016.
+[45 s]
 
-[clics] Présenter les trois personnages dans l'ordre où ils jouent. Insister sur Peuple : ce n'est PAS un troisième joueur, il n'a pas de but. On ne se demande pas ce qu'il va faire, on compte tout ce qu'il pourrait faire.
+Jusqu'ici, la règle tombait du ciel. Et si elle était l'enjeu d'un conflit ? Voici trois personnages.
 
-[clic] D'où le score. Le dire lentement : on compte des trajets ENTIERS de k tours, pas les choix ouverts au dernier tour. La croissance par tour est le facteur moyen d'un tour à l'autre.
+[click] Despote gouverne, et il ferme des portes. Il veut le moins de trajets possible.
+
+[click] Tribun voit ce que Despote a choisi, puis il rouvre ce qu'il peut. Il en veut le plus possible.
+
+[click] Et Peuple se déplace où il veut parmi ce qui reste. Attention, Peuple n'est pas un troisième joueur : il n'a pas de but. On ne cherche pas ce qu'il va faire, on compte tout ce qu'il pourrait faire.
+
+[click] Le score, c'est donc le nombre de trajets complets, du premier au dernier tour.
 -->
 
 ---
@@ -120,15 +132,17 @@ partie: 1. Le jeu
 <ManimClip name="jetons" alt="Un jeton part de d2 ; après 1, 2 et 4 tours, on compte 2, 3 et 8 trajets. Depuis d1, il n'y en a toujours qu'un" />
 
 <!--
-[1 min 15] Lire le graphe de gauche à droite : un tour, trois coups, puis on recommence à gauche. Le nombre sur le jeton = trajets qui arrivent là.
+[1 min 15]
 
-[clic] Depuis d2 : Despote n'a qu'une flèche. Tribun évite p1, qui mène à la prison d1, et prend p2. Peuple a deux issues : le jeton se dédouble.
+Voici le plateau. On le lit de gauche à droite : Despote choisit une flèche, puis Tribun, puis Peuple. C'est un tour, et on recommence à gauche. Le nombre sur un jeton, c'est le nombre de trajets qui arrivent là.
 
-[clic] Au tour suivant, depuis d3, Despote peut fermer : par t4 tout est forcé vers d2.
+[click] Je pars de d2. Despote n'a qu'une flèche. Tribun, lui, peut aller en p1 ou en p2. En p1, on finit dans d1, qui est une prison. Il prend donc p2. Là, Peuple a deux issues, et le jeton se dédouble : deux trajets.
 
-[clic] On accélère : 5, puis 8. Demander : « vous reconnaissez ? »
+[click] Au tour suivant, Despote peut se défendre. Depuis d3, il prend la flèche du bas, celle qui mène à t4, et Peuple n'a plus qu'une seule issue, vers d2. Total : trois trajets.
 
-[clic] Depuis d1, Despote fait tourner Peuple en rond : un seul trajet, pour toujours. Retenir : la réponse dépend du départ.
+[click] On accélère. Cinq, puis huit. *(laisser deux secondes)* C'est encore Fibonacci.
+
+[click] Et si je pars de d1 ? Despote fait tourner Peuple en rond. Un seul trajet, pour toujours. Retenez-le : la réponse dépend de l'endroit d'où l'on part.
 -->
 
 ---
@@ -142,10 +156,15 @@ partie: 1. Le jeu
 <p style="margin-top: 20px">Avec cette flèche, d₂ se joue comme après un A (deux suites) et d₃ comme après un B (une seule).</p>
 
 <!--
-[45 s] C'est le jeu des mots, mais la règle « jamais deux B » est devenue le meilleur coup de Despote.
+[45 s]
 
-DÉMO : cliquer sur « Retirer la flèche ». Despote n'a plus son meilleur coup, il doit passer par t3, et Tribun prend p4. Tout double à chaque tour.
-Cette seule flèche valait 0,31 bit par tour. La remettre avant de passer à la suite.
+C'est exactement le jeu des mots : d2 se joue comme après un A, d3 comme après un B. Sauf que personne n'a écrit la règle « jamais deux B ». C'est Despote qui l'a inventée, parce que c'est son meilleur coup.
+
+*(Cliquer sur « Retirer la flèche ».)*
+
+La preuve : je lui retire cette flèche. Il doit maintenant passer par t3, Tribun prend p4, et le nombre de trajets double à chaque tour. À elle seule, cette flèche valait zéro virgule trente et un bit par tour.
+
+*(Cliquer sur « Remettre la flèche » avant de passer à la suite.)*
 -->
 
 ---
@@ -168,13 +187,17 @@ Je sais résoudre le jeu à $k-1$ tours. J’ajoute <strong>un seul tour devant<
 <p v-click="4">Croissance par tour : <strong>1</strong> depuis la prison d₁, <strong>φ</strong> depuis d₂ et d₃.</p>
 
 <!--
-[45 s] C'est Bellman à horizon fini. Avec 0 tour, un seul trajet : ne pas bouger.
+[45 s]
 
-[clic] Un tour. Depuis d2, Tribun compare 1 (par p1) et 1+1 (par p2) : il prend 2. Depuis d3, Despote prend le plus petit, par t4 : 1.
+Comment a-t-on calculé ces nombres ? En partant de la fin. Avec zéro tour, il y a un seul trajet : ne pas bouger.
 
-[clic] Colonne 2 : on ne lit que la colonne 1. d2 = 2+1, d3 = la case d2 d'avant.
+[click] J'ajoute un tour devant. Depuis d2, Tribun compare un trajet par p1 et deux par p2 : il prend deux. Depuis d3, Despote prend le plus petit : un.
 
-[clics] Les colonnes suivantes, puis la conclusion.
+[click] Encore un tour. Je ne regarde que la colonne d'avant. Depuis d2 : deux plus un, trois. Depuis d3 : je recopie la case de d2, donc deux.
+
+[click] Et ainsi de suite. C'est la programmation dynamique, celle de Bellman.
+
+[click] La croissance vaut un depuis la prison, et phi depuis les deux autres états.
 -->
 
 ---
@@ -202,12 +225,19 @@ Nombre de trajets : $V^k = F(V^{k-1})$, avec $V^0 = (1,\dots,1)$.<br>Croissance 
 </div>
 
 <!--
-[1 min] La formule se lit de droite à gauche, dans l'ordre inverse du jeu : c'est ce qu'on vient de faire dans le tableau.
+[1 min]
 
-[clics] Les trois gestes en mots, puis [clic] la formule. X_d' = nombre de trajets disponibles depuis d'. La somme porte sur les flèches qui sortent de p.
-Si on demande : les articles donnent aussi un poids à chaque flèche (slide 26).
+Ce qu'on vient de faire dans le tableau tient en une formule. On la construit à l'envers, du dernier coup au premier. Peuple peut tout prendre : on additionne ses issues.
 
-[clic] On itère F. Pointer le « lim » : rien ne dit encore qu'elle existe.
+[click] Avant lui, Tribun choisit : on garde le plus grand.
+
+[click] Et avant Tribun, Despote choisit : on garde le plus petit.
+
+[click] Mis bout à bout : un minimum, un maximum, une somme. X d prime, c'est le nombre de trajets disponibles si on arrive en d prime. Cet opérateur, on l'appelle grand F. Il fait tout simplement un tour de jeu.
+
+[click] Pour jouer k tours, on applique F k fois, en partant de un partout. Et la croissance par tour, c'est la limite de la racine k-ième. Je dis « la limite », mais attention : pour l'instant, rien ne nous dit qu'elle existe.
+
+> Si on demande : les articles donnent aussi un poids à chaque flèche (slide 26).
 -->
 
 ---
@@ -229,14 +259,15 @@ partie: 1. Le jeu
 </style>
 
 <!--
-[1 min] Transition vers le deuxième orateur. Pour chaque article : la question, puis son idée, en une phrase.
+[1 min]
 
-Pourquoi trois articles sur ce jeu ? « La fable aide à retenir, mais le même opérateur sort du contrôle prudent, où l'on minimise log E[exp(coût)], et du contrôle de populations. » (Détails slide 35.)
+Dans notre exemple, on a reconnu Fibonacci, et la réponse est tombée toute seule. Pour un jeu quelconque, il reste trois questions, et chacune a son article. La première : est-ce un jeu nouveau ? L'article de 2019 répond en lisant le comptage en logarithme. On commence par lui, parce qu'il donne le langage des deux autres.
 
-« Dans l'exemple on a reconnu Fibonacci. Pour un jeu quelconque, il faut répondre à trois questions. »
-L'ordre de l'exposé n'est pas l'ordre des dates : la réponse de 2019 donne le langage des deux autres.
+[click] La deuxième : la croissance existe-t-elle toujours ? C'est l'article de 2013. Son idée : interdire les oscillations sans fin.
 
-[clic] LE FIL, à dire mot pour mot. Il revient à la fin de chaque étape, avec un cran de plus :
-« On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Ce gain moyen existe. Et on sait le calculer. »
-Si vous ne retenez qu'une chose, c'est cette phrase.
+[click] La troisième : comment la calculer ? C'est l'article de 2023. On répète un tour, mais sans aller trop loin.
+
+[click] Si vous ne retenez qu'une chose, c'est cette phrase. *(lentement)* On compte des trajets. Le logarithme en fait un jeu où l'on gagne un peu à chaque tour. Ce gain moyen existe. Et on sait le calculer. *(pause)* Je laisse la parole à [prénom].
+
+> Si on demande pourquoi trois articles sur ce jeu : la fable aide à retenir, mais le même opérateur sort du contrôle prudent, où l'on minimise log E[exp(coût)], et du contrôle de populations (slide 35).
 -->

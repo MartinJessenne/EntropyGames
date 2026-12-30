@@ -1,4 +1,4 @@
-"""Les six clips de la soutenance. Chaque nombre affiché est calculé, jamais recopié.
+"""Les cinq clips de la soutenance. Chaque nombre affiché est calculé, jamais recopié.
 
 Aperçu d'un clip : uv run python render.py Mots --quick
 """
@@ -11,9 +11,8 @@ from common import (
 )
 from manim import (
     DOWN, LEFT, PI, RIGHT, UP, ArcBetweenPoints, Arrow, Circle, Create, CurvedArrow, DashedLine,
-    Dot, FadeIn, FadeOut, GrowFromEdge, Indicate, LaggedStart, Line, MoveAlongPath, Rectangle,
-    ReplacementTransform, RoundedRectangle, ValueTracker, VGroup, VMobject, always_redraw,
-    linear, smooth,
+    Dot, FadeIn, FadeOut, Indicate, LaggedStart, Line, LineJointType, MoveAlongPath,
+    ReplacementTransform, RoundedRectangle, ValueTracker, VGroup, VMobject, always_redraw, smooth,
 )
 
 GOLDEN = (1 + 5**0.5) / 2
@@ -204,79 +203,11 @@ class Jetons(Clip):
         return merged, arrivals
 
 
-class Marcheur(Clip):
-    """Un ticket par mot : la bonne loi donne à chaque lettre sa part des mots qui restent."""
-
-    LETTERS = 5
-    LEFT, WIDTH, TOP, ROW = -6.1, 10.4, 2.35, 0.86
-
-    def construct(self):
-        words = ["".join(w) for w in product("AB", repeat=self.LETTERS) if "BB" not in "".join(w)]
-        n, unit = len(words), self.WIDTH / len(words)
-
-        def block(prefix):
-            """La brique d'un début de mot, large comme le nombre de mots qui commencent ainsi."""
-            inside = [i for i, w in enumerate(words) if w.startswith(prefix)]
-            width = unit * len(inside)
-            left = self.LEFT + unit * inside[0]
-            y = self.TOP - self.ROW * (len(prefix) - 0.5)
-            is_a = prefix[-1] == "A"
-            shape = Rectangle(width=width - 0.05, height=self.ROW - 0.08, stroke_color=INK, stroke_width=2,
-                              fill_color=INK if is_a else "#000000", fill_opacity=1 if is_a else 0)
-            shape.move_to([left + width / 2, y, 0])
-            return VGroup(shape, text(prefix[-1], 26, "#000000" if is_a else INK, 600).move_to(shape)), len(inside)
-
-        rows = [sorted({w[:k] for w in words}) for k in range(1, self.LETTERS + 1)]
-        blocks = {p: block(p) for row in rows for p in row}
-        floor = self.TOP - self.ROW * self.LETTERS
-        tickets = VGroup(*[
-            VGroup(*[text(c, 19, MUTED) for c in w]).arrange(DOWN, buff=0.05).move_to([self.LEFT + unit * (i + 0.5), 0.3, 0])
-            for i, w in enumerate(words)
-        ])
-        frames = VGroup(*[
-            RoundedRectangle(corner_radius=0.06, width=unit - 0.12, height=1.75, stroke_color=PEUPLE, stroke_width=2.5).move_to(t)
-            for t in tickets
-        ])
-        uniform = stacked(math(f"{n}", 60, PEUPLE), text("mots permis", 26), text("un ticket chacun", 24, MUTED)).move_to([5.75, 0.3, 0])
-        self.play(LaggedStart(*[FadeIn(VGroup(f, t), shift=0.2 * UP) for f, t in zip(frames, tickets)], lag_ratio=0.06),
-                  FadeIn(uniform), run_time=1.6)
-        self.step()
-
-        first = [blocks[p][0] for p in rows[0]]
-        shares = [blocks[p][1] for p in rows[0]]
-        self.play(FadeOut(frames), FadeOut(uniform),
-                  *[ReplacementTransform(VGroup(*[tickets[i] for i, w in enumerate(words) if w[0] == p]), blocks[p][0])
-                    for p in rows[0]], run_time=1.1)
-        head = [math(f"{s} / {n}", 36, PEUPLE).next_to(b, UP, buff=0.14) for s, b in zip(shares, first)]
-        label = text("1re lettre", 22, MUTED).move_to([5.75, first[0].get_y(), 0])
-        self.play(*[FadeIn(h, shift=0.15 * DOWN) for h in head], FadeIn(label), run_time=0.7)
-        self.step()
-
-        for k, row in enumerate(rows[1:], start=2):
-            tag = text(f"{k}e lettre", 22, MUTED).move_to([5.75, self.TOP - self.ROW * (k - 0.5), 0])
-            self.play(LaggedStart(*[GrowFromEdge(blocks[p][0], UP) for p in row], lag_ratio=0.05), FadeIn(tag), run_time=0.7)
-        rng, landed = np.random.default_rng(4), np.zeros(n, dtype=int)
-        order = np.concatenate([rng.permutation(n), rng.permutation(n)])
-        self.drops = VGroup()
-        for start, stop, pace in ((0, 1, 1.5), (1, 2, 1.0), (2, 13, 1.3), (13, 26, 1.3)):
-            falls = []
-            for i in order[start:stop]:
-                x = self.LEFT + unit * (i + 0.5)
-                dot = Dot([x, self.TOP + 0.25, 0], radius=0.09, color=PEUPLE).set_z_index(6)
-                goal = [x, floor - 0.2 - 0.22 * landed[i], 0]
-                landed[i] += 1
-                falls.append(dot.animate(rate_func=linear).move_to(goal))
-                self.drops.add(dot)
-            self.play(LaggedStart(*falls, lag_ratio=0.12), run_time=pace)
-        self.step()
-
-        limits = [math(e, 36, PEUPLE).move_to(h) for e, h in zip(('1 slash phi approx "0,62"', '1 slash phi^2 approx "0,38"'), head)]
-        self.play(*[ReplacementTransform(h, l) for h, l in zip(head, limits)], run_time=0.9)
-        self.step()
-
-
 class Oscillation(Clip):
-    """Zoomer vers 0 : sin(ln λ) se reproduit à l'identique, une courbe sage finit par se poser."""
+    """Zoomer vers 0 : sin(6 ln λ) se reproduit à l'identique, une courbe sage finit par se poser.
+
+    Les deux courbes sont celles de components/TameSets.vue, sur la slide suivante.
+    """
 
     LEFT, WIDTH, HEIGHT, BASE = -5.6, 11.2, 1.75, 0.15
 
@@ -286,15 +217,17 @@ class Oscillation(Clip):
         points = np.zeros((len(s), 3))
         points[:, 0] = self.LEFT + self.WIDTH * s
         points[:, 1] = self.BASE + self.HEIGHT * function(s, log_window)
-        return VMobject(stroke_color=color, stroke_width=4).set_points_as_corners(points)
+        # Raccords ronds : un raccord anguleux ferait dépasser les sommets les plus serrés.
+        return VMobject(stroke_color=color, stroke_width=4, joint_type=LineJointType.ROUND).set_points_as_corners(points)
 
     @staticmethod
     def wild(s, log_window):
-        return np.sin(np.log(s) + log_window)
+        return np.sin(6 * (np.log(s) + log_window))
 
     @staticmethod
     def tame(s, log_window):
-        t = 1 - 2 * s * np.exp(log_window)
+        top = np.cos(2 * PI / 5)  # un sommet du polynôme : la courbe arrive à plat en 0
+        t = top - (1 + top) * s * np.exp(log_window)
         return 0.6 * (16 * t**5 - 20 * t**3 + 5 * t)
 
     def construct(self):
@@ -311,7 +244,7 @@ class Oscillation(Clip):
 
         log_window = ValueTracker(0)
         shape = self.curve(self.wild, 0, TROUBLE)
-        name = math("sin(ln lambda)", 36, TROUBLE).move_to([4.6, 2.6, 0])
+        name = math("sin(6 ln lambda)", 36, TROUBLE).move_to([4.6, 2.6, 0])
         right = edge(0)
         self.play(Create(x_axis), Create(y_axis), FadeIn(names), FadeIn(title), FadeIn(right), run_time=0.8)
         self.play(Create(shape), FadeIn(name), run_time=1.8)
@@ -320,7 +253,7 @@ class Oscillation(Clip):
         self.remove(shape)
         live = always_redraw(lambda: self.curve(self.wild, log_window.get_value(), TROUBLE))
         self.add(live)
-        # sin(ln λ) est inchangée quand λ est divisé par e^(2π), environ 535.
+        # sin(6 ln λ) est inchangée quand λ est divisé par e^(2π), environ 535 : six oscillations entières.
         for zoom in (1, 2):
             fresh = edge("2,7" if zoom == 1 else "5,5")
             self.play(log_window.animate.set_value(-2 * PI * zoom), ReplacementTransform(right, fresh),
@@ -467,4 +400,4 @@ class Promeneurs(Clip):
         self.step()
 
 
-CLIPS = [Mots, Jetons, Marcheur, Oscillation, Amortissement, Promeneurs]
+CLIPS = [Mots, Jetons, Oscillation, Amortissement, Promeneurs]
